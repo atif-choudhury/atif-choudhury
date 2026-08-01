@@ -20,7 +20,8 @@ declare global {
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 const PH_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY
-const PH_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://eu.posthog.com'
+const PH_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://at.callingallminds.com'
+const PH_UI_HOST = 'https://eu.posthog.com'
 
 function initGA() {
   if (!GA_ID || typeof window === 'undefined') return
@@ -41,6 +42,8 @@ function initPostHog() {
     if (!window.posthog) {
       posthog.init(PH_KEY, {
         api_host: PH_HOST,
+        ui_host: PH_UI_HOST,
+        defaults: '2026-05-30',
         person_profiles: 'identified_only',
         capture_pageview: false, // We handle this manually
         persistence: 'localStorage',
