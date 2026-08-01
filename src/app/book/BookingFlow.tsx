@@ -288,7 +288,7 @@ export function BookingFlow() {
                 return calRows.map((row, ri) => (
                   <div key={ri} role="row" className="grid grid-cols-7">
                     {row.map((cell) => {
-                      if (cell.type === 'pad') return <div key={cell.key} role="gridcell" aria-hidden="true" className="p-0.5" />
+                      if (cell.type === 'pad') return <div key={cell.key} role="gridcell" aria-hidden="true" className="p-px" />
                       const { day } = cell
                       const isPast = isBefore(day, today)
                       const isWknd = isWeekend(day)
@@ -299,14 +299,14 @@ export function BookingFlow() {
                       const isSelected = selectedDate ? isSameDay(day, selectedDate) : false
                       const isToday = isSameDay(day, today)
                       return (
-                        <div key={cell.key} role="gridcell" className="p-0.5">
+                        <div key={cell.key} role="gridcell" className="p-px">
                           <button
                             onClick={() => handleDateClick(day)}
                             disabled={isDisabled}
                             aria-label={`${format(day, 'EEEE d MMMM yyyy')}${fullyBooked ? ' — fully booked' : ''}`}
                             aria-pressed={isSelected}
                             className={clsx(
-                              'w-full aspect-square rounded-lg text-center font-sans text-sm transition-colors duration-150',
+                              'w-full h-8 rounded-md text-center font-sans text-sm transition-colors duration-150 flex items-center justify-center',
                               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1',
                               isSelected && 'bg-teal text-white font-semibold',
                               isToday && !isSelected && 'border-2 border-teal text-teal font-semibold',

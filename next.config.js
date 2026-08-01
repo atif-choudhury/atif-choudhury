@@ -2,7 +2,7 @@
 
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://app.posthog.com https://eu.posthog.com https://calendar.google.com https://apis.google.com https://callingallminds.com;
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://app.posthog.com https://eu.posthog.com https://at.callingallminds.com https://calendar.google.com https://apis.google.com https://callingallminds.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://callingallminds.com https://cdnjs.cloudflare.com https://fonts.cdnfonts.com;
   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://fonts.cdnfonts.com;
   img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://lh3.googleusercontent.com https://callingallminds.com https://axspassport.com;
