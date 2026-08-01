@@ -1,10 +1,7 @@
 import type { ThinkingItem } from '@/types'
 
-// NOTE: Add real thumbnail images to public/images/thinking/ and set the
-// image property on each item to show photos instead of the icon fallback.
-// Example: image: '/images/thinking/neurodiversity-at-work.webp'
-
 export const thinkingItems: ThinkingItem[] = [
+  // ─── FEATURED ITEMS (homepage + thinking page) ──────────────────────────────
   {
     id: 'neurodiversity-at-work',
     type: 'article',
@@ -12,9 +9,9 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'Disability Rights UK',
     date: '2024-02',
     readTime: '6 min read',
-    excerpt:
-      'Moving beyond awareness campaigns towards systemic change that creates genuinely inclusive workplaces for neurodivergent people.',
+    excerpt: 'Moving beyond awareness campaigns towards systemic change that creates genuinely inclusive workplaces for neurodivergent people.',
     href: 'https://www.disabilityrightsuk.org/',
+    image: '/images/thinking/neurodiversity-at-work.webp',
     featured: true,
   },
   {
@@ -24,9 +21,9 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'EY Accessibility',
     date: '2024-01',
     watchTime: '8 min watch',
-    excerpt:
-      'Why accessibility is not a compliance exercise but a commercial and ethical imperative for every organisation.',
+    excerpt: 'Why accessibility is not a compliance exercise but a commercial and ethical imperative for every organisation.',
     href: 'https://www.youtube.com/watch?v=zl44TLlR1oE',
+    image: '/images/thinking/the-business-case.webp',
     featured: true,
   },
   {
@@ -36,9 +33,9 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'Global Inclusion Summit',
     date: '2023-11',
     watchTime: '24 min watch',
-    excerpt:
-      'A keynote exploring how inclusive design principles can transform organisations and unlock human potential.',
+    excerpt: 'A keynote exploring how inclusive design principles can transform organisations and unlock human potential.',
     href: 'https://www.youtube.com/watch?v=PRcwJ3lnTic',
+    image: '/images/thinking/designing-better-systems.webp',
     featured: true,
   },
   {
@@ -48,9 +45,9 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'Open Inclusion',
     date: '2023-10',
     readTime: '7 min read',
-    excerpt:
-      'How the right assistive and adaptive tools can remove friction, unlock participation, and transform lives.',
-    href: 'https://www.callingallminds.com/',
+    excerpt: 'How the right assistive and adaptive tools can remove friction, unlock participation, and transform lives.',
+    href: 'https://callingallminds.com/',
+    image: '/images/thinking/assistive-technology-human-potential.webp',
     featured: true,
   },
   {
@@ -60,9 +57,9 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'Changeboard',
     date: '2023-09',
     watchTime: '32 min watch',
-    excerpt:
-      'A wide-ranging conversation on what it really takes to build organisations where everyone can thrive.',
+    excerpt: 'A wide-ranging conversation on what it really takes to build organisations where everyone can thrive.',
     href: 'https://www.youtube.com/watch?v=Xw6dBmjqDkc',
+    image: '/images/thinking/building-inclusive-organisations.webp',
     featured: true,
   },
   {
@@ -72,11 +69,70 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'AXS Collective',
     date: '2023-08',
     readTime: 'PDF',
-    excerpt:
-      'A comprehensive report on how organisations that embed accessibility as infrastructure outperform those that treat it as compliance.',
+    excerpt: 'A comprehensive report on how organisations that embed accessibility as infrastructure outperform those that treat it as compliance.',
     href: 'https://callingallminds.com/',
+    image: '/images/thinking/accessibility-advantage-report.webp',
     featured: true,
   },
+
+  // ─── ATIF'S CAM ARTICLES ────────────────────────────────────────────────────
+  {
+    id: 'accessibility-workplace-add-on',
+    type: 'article',
+    title: 'Accessibility is no longer a workplace add-on. It is a workforce participation issue',
+    publication: 'Calling All Minds',
+    date: '2026-05',
+    readTime: '5 min read',
+    excerpt: 'Global Accessibility Awareness Day is a useful moment to talk about inclusion. But inclusion that cannot be accessed is not inclusion.',
+    href: 'https://callingallminds.com/insights/accessibility-is-no-longer-a-workplace-add-on',
+    image: '/images/thinking/assistive-technology-human-potential.webp',
+  },
+  {
+    id: 'beyond-productivity-neuroinclusion',
+    type: 'article',
+    title: 'Beyond Productivity: The True Economics of Neuroinclusion',
+    publication: 'Calling All Minds',
+    date: '2026-01',
+    readTime: '8 min read',
+    excerpt: 'Rethinking access, psychological safety, and the society we are choosing to build. Written for the International Neurodiversity Conference 2026.',
+    href: 'https://callingallminds.com/insights/beyond-productivity',
+    image: '/images/thinking/beyond-productivity-neuroinclusion.webp',
+  },
+  {
+    id: 'we-stand-at-the-precipice',
+    type: 'article',
+    title: 'We Stand at the Precipice',
+    publication: 'Calling All Minds',
+    date: '2025-10',
+    readTime: '12 min read',
+    excerpt: 'We stand at the precipice, where human-centred solutions must rise to meet human-centred needs. The next revolution in equity will be led not by technology alone.',
+    href: 'https://callingallminds.com/insights/we-stand-at-the-precipice',
+    image: '/images/thinking/we-stand-at-the-precipice.webp',
+  },
+  {
+    id: 'authenticity-is-a-privilege',
+    type: 'article',
+    title: 'Authenticity Is A Privilege: Not Everyone Has It',
+    publication: 'Calling All Minds',
+    date: '2025-04',
+    readTime: '6 min read',
+    excerpt: 'My Whole Self Day is an opportunity to celebrate authenticity at work. But not everyone has the liberty to bring their whole selves to work.',
+    href: 'https://callingallminds.com/insights/authenticity-is-a-privilege',
+    image: '/images/thinking/authenticity-is-a-privilege.webp',
+  },
+  {
+    id: 'beyond-labels-psychological-safety',
+    type: 'article',
+    title: 'Beyond Labels: Creating Psychological Safety Through Inclusive Adjustments',
+    publication: 'Calling All Minds',
+    date: '2025-04',
+    readTime: '7 min read',
+    excerpt: 'Moving beyond traditional disability labels to create workplace environments where everyone feels safe to request the support they need.',
+    href: 'https://callingallminds.com/insights',
+    image: '/images/thinking/neurodiversity-at-work.webp',
+  },
+
+  // ─── OTHER PUBLISHED WORK ───────────────────────────────────────────────────
   {
     id: 'anticipatory-welcome',
     type: 'article',
@@ -84,8 +140,7 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'HR Magazine',
     date: '2023-06',
     readTime: '8 min read',
-    excerpt:
-      'Introducing the concept of the Anticipatory Welcome — designing inclusion before people arrive, not as an afterthought.',
+    excerpt: 'Introducing the concept of the Anticipatory Welcome — designing inclusion before people arrive, not as an afterthought.',
     href: 'https://www.hrmagazine.co.uk/content/comment/an-anticipatory-welcome-the-key-to-thriving-for-black-and-brown-neurodiverse-talent',
   },
   {
@@ -95,8 +150,7 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'HRZone',
     date: '2023-04',
     readTime: '5 min read',
-    excerpt:
-      'Why resistance to equality, diversity and inclusion work is a signal to go deeper, not a reason to retreat.',
+    excerpt: 'Why resistance to equality, diversity and inclusion work is a signal to go deeper, not a reason to retreat.',
     href: 'https://hrzone.com/pushback-against-edi-is-an-opportunity-not-a-barrier/',
   },
   {
@@ -106,9 +160,9 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'Global ADHD Conference',
     date: '2024-05',
     watchTime: '45 min watch',
-    excerpt:
-      'Exploring the intersection of race, neurodivergence, and systemic injustice — and what organisations must do differently.',
+    excerpt: 'Exploring the intersection of race, neurodivergence, and systemic injustice — and what organisations must do differently.',
     href: 'https://www.youtube.com/watch?v=Xw6dBmjqDkc',
+    image: '/images/thinking/building-inclusive-organisations.webp',
   },
   {
     id: 'neurodiversity-pride-keynote',
@@ -117,9 +171,9 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'Neurodiversity Pride Day',
     date: '2025-06',
     watchTime: '30 min watch',
-    excerpt:
-      'The annual UK keynote celebrating neurodivergent identity and calling for systemic change in workplaces and society.',
+    excerpt: 'The annual UK keynote celebrating neurodivergent identity and calling for systemic change in workplaces and society.',
     href: 'https://www.youtube.com/watch?v=UgUEEBEYk78',
+    image: '/images/thinking/designing-better-systems.webp',
   },
   {
     id: 'diversity-social-change-superpower',
@@ -128,19 +182,17 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'Pioneers Post',
     date: '2022-07',
     watchTime: '12 min watch',
-    excerpt:
-      'How embracing diversity as a strategic asset — not a compliance requirement — unlocks transformative social change.',
+    excerpt: 'How embracing diversity as a strategic asset — not a compliance requirement — unlocks transformative social change.',
     href: 'https://www.pioneerspost.com/videos/20220708/diversity-social-change-superpower-olive-oil-entrepreneur-atif-choudhury',
   },
   {
     id: 'neuroinclusion-podcast',
-    type: 'podcast',
+    type: 'podcast' as ThinkingItem['type'],
     title: 'Neuroinclusion: Across the Pond and Beyond',
     publication: 'Co-hosted with Pasha Marlowe',
     date: '2024-01',
     watchTime: 'Ongoing series',
-    excerpt:
-      'A podcast series exploring neuroinclusion across cultures, systems, and lived experiences.',
+    excerpt: 'A podcast series exploring neuroinclusion across cultures, systems, and lived experiences.',
     href: 'https://neuroinclusion.buzzsprout.com/',
   },
   {
@@ -150,9 +202,9 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'Welsh Parliament / Senedd',
     date: '2023-03',
     watchTime: '35 min watch',
-    excerpt:
-      'A landmark keynote at the Welsh Parliament on moving beyond diagnostic labels towards genuine inclusion.',
+    excerpt: 'A landmark keynote at the Welsh Parliament on moving beyond diagnostic labels towards genuine inclusion.',
     href: 'https://www.youtube.com/watch?v=zl44TLlR1oE',
+    image: '/images/thinking/the-business-case.webp',
   },
   {
     id: 'my-whole-self',
@@ -161,8 +213,7 @@ export const thinkingItems: ThinkingItem[] = [
     publication: 'MHFA England',
     date: '2022-10',
     readTime: '4 min read',
-    excerpt:
-      'A personal reflection on identity, mental health, and what it means to bring your whole self to work.',
+    excerpt: 'A personal reflection on identity, mental health, and what it means to bring your whole self to work.',
     href: 'https://mhfaengland.org/mhfa-centre/blog/my-whole-self-atif-choudhury/',
   },
 ]
