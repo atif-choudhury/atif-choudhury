@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Font Variables (set by layout.tsx via next/font)
+   ============================================================ */
+
+/* ============================================================
+   Base Reset & Accessibility
+   ============================================================ */
+@layer base {
+  /* Skip link — visually hidden until focused */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999];
+    @apply bg-teal text-white px-4 py-2 rounded font-sans font-semibold text-sm;
+    @apply focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-teal;
+  }
+
+  html {
+    @apply scroll-smooth;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-text-primary font-sans antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  /* WCAG 2.2 AAA focus indicator — 3px solid, 2px offset */
+  *:focus-visible {
+    outline: 3px solid #005F5F;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Remove focus ring for mouse users, keep for keyboard */
+  *:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-navy;
+    font-feature-settings: 'kern' 1;
+  }
+
+  p, li, td, th {
+    @apply font-sans;
+  }
+
+  a {
+    @apply text-teal underline-offset-2;
+    transition: color 0.15s ease;
+  }
+
+  a:hover {
+    @apply text-teal-dark;
+  }
+
+  /* Ensure images don't overflow */
+  img {
+    @apply max-w-full h-auto;
+  }
+
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ============================================================
+   Component Layer
+   ============================================================ */
+@layer components {
+  /* Container */
+  .container-content {
+    @apply max-w-content mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-sans font-semibold text-body-sm;
+    @apply bg-teal text-white;
+    @apply hover:bg-teal-dark active:bg-teal-dark;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2;
+    @apply transition-colors duration-150;
+    /* Ensure 7:1 contrast: white on #005F5F = 8.59:1 ✓ */
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-sans font-semibold text-body-sm;
+    @apply bg-transparent text-navy border-2 border-navy;
+    @apply hover:bg-navy hover:text-white;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2;
+    @apply transition-colors duration-150;
+  }
+
+  .btn-outline-teal {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-sans font-semibold text-body-sm;
+    @apply bg-transparent text-teal border-2 border-teal;
+    @apply hover:bg-teal hover:text-white;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2;
+    @apply transition-colors duration-150;
+  }
+
+  .btn-text {
+    @apply inline-flex items-center gap-1.5 font-sans font-semibold text-body-sm text-teal;
+    @apply hover:text-teal-dark underline-offset-4 hover:underline;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 rounded;
+    @apply transition-colors duration-150;
+  }
+
+  /* Section labels */
+  .section-label {
+    @apply font-sans font-semibold text-label uppercase tracking-widest text-teal;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-xl shadow-card border border-border-subtle;
+    @apply transition-shadow duration-200 hover:shadow-card-hover;
+  }
+
+  /* Content type badge */
+  .badge {
+    @apply inline-block font-sans font-semibold text-label uppercase tracking-wider px-2 py-0.5 rounded;
+  }
+
+  .badge-article  { @apply bg-navy-lighter text-navy; }
+  .badge-video    { @apply bg-teal-lighter text-teal-dark; }
+  .badge-talk     { @apply bg-burgundy-lighter text-burgundy; }
+  .badge-interview { @apply bg-cream-dark text-text-primary; }
+  .badge-report   { @apply bg-navy-lighter text-navy; }
+
+  /* Form inputs */
+  .form-input {
+    @apply w-full px-4 py-3 rounded-lg border-2 border-border-subtle bg-white;
+    @apply font-sans text-body-md text-text-primary;
+    @apply placeholder:text-text-muted;
+    @apply focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20;
+    @apply transition-colors duration-150;
+  }
+
+  .form-label {
+    @apply block font-sans font-semibold text-body-sm text-text-primary mb-1.5;
+  }
+
+  .form-error {
+    @apply font-sans text-body-sm text-red-700 mt-1;
+  }
+
+  /* Section spacing */
+  .section-py {
+    @apply py-16 md:py-24;
+  }
+
+  .section-py-sm {
+    @apply py-10 md:py-16;
+  }
+}
+
+/* ============================================================
+   Utility Layer
+   ============================================================ */
+@layer utilities {
+  /* Text balance for headlines */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Teal underline accent (used on logo and headings) */
+  .teal-underline {
+    @apply relative;
+  }
+  .teal-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-teal;
+  }
+
+  /* Decorative dot accent */
+  .accent-dot::after {
+    content: '.';
+    @apply text-teal;
+  }
+
+  /* Visually hidden but accessible */
+  .sr-only-focusable:not(:focus) {
+    @apply sr-only;
+  }
+}

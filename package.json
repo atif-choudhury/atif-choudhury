@@ -1,0 +1,48 @@
+{
+  "name": "atif-choudhury",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev -p 3003",
+    "build": "next build",
+    "start": "next start -p 3003",
+    "lint": "next lint",
+    "postbuild": "next-sitemap"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Personal website for Atif Choudhury — inclusive systems thinker, speaker and advisor.",
+  "private": true,
+  "dependencies": {
+    "@azure/communication-email": "^1.1.0",
+    "@hookform/resolvers": "^5.5.7",
+    "@next/font": "^14.2.15",
+    "@types/dompurify": "^3.0.5",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "dompurify": "^3.4.12",
+    "googleapis": "^173.0.0",
+    "isomorphic-dompurify": "^3.19.0",
+    "lucide-react": "^1.28.0",
+    "next": "^15.5.22",
+    "next-sitemap": "^4.2.3",
+    "posthog-js": "^1.409.4",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-hook-form": "^7.83.0",
+    "sharp": "^0.35.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "autoprefixer": "^10.5.4",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.2.12",
+    "postcss": "^8.5.25",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^6.0.3"
+  }
+}
