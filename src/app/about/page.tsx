@@ -77,13 +77,13 @@ export default function AboutPage() {
         <div className="container-content">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <p className="section-label text-teal mb-3">About Atif</p>
+              <p className="section-label text-white/60 mb-3">About Atif</p>
               <h1
                 id="about-heading"
                 className="font-serif text-display-xl text-white mb-5 text-balance"
               >
                 Three decades of driving systemic change
-                <span className="text-teal" aria-hidden="true">.</span>
+                <span className="text-white/60" aria-hidden="true">.</span>
               </h1>
               <p className="font-sans text-body-lg text-white/75 max-w-prose-wide">
                 Social entrepreneur, keynote speaker, and advisor with lived experience of
@@ -302,7 +302,7 @@ export default function AboutPage() {
       {/* Philosophy */}
       <section className="section-py bg-navy text-white" aria-labelledby="philosophy-heading">
         <div className="container-content max-w-3xl">
-          <p className="section-label text-teal mb-3">Personal philosophy</p>
+          <p className="section-label text-white/60 mb-3">Personal philosophy</p>
           <h2 id="philosophy-heading" className="font-serif text-display-md text-white mb-6">
             The Anticipatory Welcome
           </h2>
