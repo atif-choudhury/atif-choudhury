@@ -90,8 +90,8 @@ export function Navigation() {
           <Image
             src="/images/atif-logo.webp"
             alt="Atif Choudhury"
-            width={193}
-            height={40}
+            width={1050}
+            height={220}
             priority
             className="h-8 md:h-10 w-auto"
           />
