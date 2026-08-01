@@ -20,7 +20,7 @@ function checkRateLimit(ip: string): boolean {
   return true
 }
 
-const SLOT_DURATION_MINUTES = 30
+const SLOT_DURATION_MINUTES = 15
 const BUSINESS_START_HOUR = 9
 const BUSINESS_END_HOUR = 17
 

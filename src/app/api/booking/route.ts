@@ -81,9 +81,9 @@ export async function POST(request: NextRequest) {
   const [year, month, day] = data.date.split('-').map(Number)
   const [hour, minute] = data.time.split(':').map(Number)
 
-  // ISO strings for the event (30-minute slot)
+  // ISO strings for the event (15-minute slot)
   const startDateTime = new Date(year, month - 1, day, hour, minute, 0)
-  const endDateTime = new Date(year, month - 1, day, hour, minute + 30, 0)
+  const endDateTime = new Date(year, month - 1, day, hour, minute + 15, 0)
 
   const formattedDate = startDateTime.toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',

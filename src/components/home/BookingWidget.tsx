@@ -205,7 +205,7 @@ export function BookingWidget() {
                   onClick={handleBookSlot}
                   className="btn-primary w-full justify-center"
                 >
-                  Book {selectedSlot} on {format(selectedDate, 'd MMM')}
+                  Book {selectedSlot} (15 min) on {format(selectedDate, 'd MMM')}
                   <ArrowRight size={15} aria-hidden="true" />
                 </button>
               )}

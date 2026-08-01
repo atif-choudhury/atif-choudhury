@@ -1,4 +1,5 @@
-import Link from 'next/link'
+'use client'
+
 import { Calendar, Mic, Users } from 'lucide-react'
 import { BookingWidget } from './BookingWidget'
 
@@ -7,23 +8,27 @@ const engagements = [
     icon: Calendar,
     title: 'Book Atif',
     description: 'Schedule a conversation',
-    href: '/contact',
+    scrollToWidget: true,
   },
   {
     icon: Mic,
     title: 'Invite Atif to speak',
     description: 'Conferences, events and panel discussions',
-    href: '/contact?type=speaking',
+    scrollToWidget: true,
   },
   {
     icon: Users,
     title: 'Discuss advisory support',
     description: 'Strategy, systems change and product guidance',
-    href: '/contact?type=advisory',
+    scrollToWidget: true,
   },
 ]
 
 export function SpeakingAdvisory() {
+  const scrollToWidget = () => {
+    document.getElementById('booking-widget')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
     <section
       className="section-py bg-cream"
@@ -49,11 +54,12 @@ export function SpeakingAdvisory() {
 
             {/* Engagement options */}
             <ul className="space-y-4" role="list">
-              {engagements.map(({ icon: Icon, title, description, href }) => (
+              {engagements.map(({ icon: Icon, title, description }) => (
                 <li key={title}>
-                  <Link
-                    href={href}
-                    className="group flex items-center gap-4 p-4 rounded-xl border border-border-subtle bg-white hover:border-teal/40 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 transition-all duration-200"
+                  <button
+                    onClick={scrollToWidget}
+                    className="group w-full text-left flex items-center gap-4 p-4 rounded-xl border border-border-subtle bg-white hover:border-teal/40 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 transition-all duration-200"
+                    aria-label={`${title} — scroll to booking calendar`}
                   >
                     <div
                       className="flex-shrink-0 w-10 h-10 rounded-full bg-teal-lighter flex items-center justify-center"
@@ -69,14 +75,14 @@ export function SpeakingAdvisory() {
                         {description}
                       </span>
                     </div>
-                  </Link>
+                  </button>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Right — live booking widget */}
-          <div>
+          <div id="booking-widget">
             <BookingWidget />
           </div>
         </div>
