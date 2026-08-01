@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import clsx from 'clsx'
@@ -83,10 +84,17 @@ export function Navigation() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex-shrink-0 font-sans font-bold text-navy tracking-wide text-sm md:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 rounded"
+          className="flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 rounded"
           aria-label="Atif Choudhury — home"
         >
-          <span className="teal-underline pb-0.5">ATIF CHOUDHURY</span>
+          <Image
+            src="/images/atif-logo.webp"
+            alt="Atif Choudhury"
+            width={193}
+            height={40}
+            priority
+            className="h-8 md:h-10 w-auto"
+          />
         </Link>
 
         {/* Desktop nav links */}
