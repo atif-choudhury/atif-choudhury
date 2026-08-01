@@ -4,6 +4,7 @@ import { EmailClient } from '@azure/communication-email'
 import { z } from 'zod'
 import { sanitise } from '@/lib/sanitise'
 import { getCalendarAuth } from '@/lib/google-calendar'
+import { getCode, deleteCode, isExpired, isMaxAttempts } from '@/lib/verification-store'
 
 // Rate limiting
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>()
@@ -31,6 +32,8 @@ const bookingSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), // YYYY-MM-DD
   time: z.string().regex(/^\d{2}:\d{2}$/),        // HH:MM
   message: z.string().min(10).max(2000),
+  verifyCode: z.string().length(6),
+  bookingToken: z.string().min(32).max(128),
   website: z.string().max(0).optional(),           // Honeypot
 })
 
@@ -68,6 +71,26 @@ export async function POST(request: NextRequest) {
   if (data.website && data.website.length > 0) {
     return NextResponse.json({ success: true })
   }
+
+  // ── Verify the email code ──────────────────────────────────────────────────
+  const entry = getCode(data.bookingToken)
+  if (!entry) {
+    return NextResponse.json({ error: 'Verification code expired. Please request a new one.' }, { status: 400 })
+  }
+  if (isExpired(entry)) {
+    deleteCode(data.bookingToken)
+    return NextResponse.json({ error: 'Verification code expired. Please request a new one.' }, { status: 400 })
+  }
+  if (isMaxAttempts(entry)) {
+    deleteCode(data.bookingToken)
+    return NextResponse.json({ error: 'Too many incorrect attempts. Please request a new code.' }, { status: 400 })
+  }
+  if (entry.code !== data.verifyCode || entry.email.toLowerCase() !== data.email.toLowerCase()) {
+    entry.attempts++
+    return NextResponse.json({ error: 'Invalid verification code' }, { status: 400 })
+  }
+  // Code is valid — consume it
+  deleteCode(data.bookingToken)
 
   const name = sanitise(data.name)
   const email = sanitise(data.email)

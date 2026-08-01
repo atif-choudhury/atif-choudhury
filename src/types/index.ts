@@ -2,7 +2,7 @@
 // Shared Types
 // ============================================================
 
-export type ContentType = 'article' | 'video' | 'talk' | 'interview' | 'report' | 'podcast'
+export type ContentType = 'article' | 'video' | 'talk' | 'interview' | 'podcast'
 
 export interface ThinkingItem {
   id: string
@@ -47,13 +47,10 @@ export interface BookingFormData {
   name: string
   email: string
   organisation: string
-  eventType: 'keynote' | 'workshop' | 'advisory' | 'panel' | 'other'
-  eventDate?: string
-  eventLocation?: string
-  audienceSize?: string
-  budgetRange?: string
+  enquiryType: 'speaking' | 'advisory' | 'media' | 'partnership' | 'other'
+  date: string
+  time: string
   message: string
-  preferredTime?: string
 }
 
 export interface ContactFormData {
@@ -62,4 +59,10 @@ export interface ContactFormData {
   organisation?: string
   subject: string
   message: string
+}
+
+export interface VerifyCodeData {
+  email: string
+  code: string
+  bookingToken: string
 }

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { Clock, ExternalLink, FileText, Video, Mic2, MessageCircle, BarChart3 } from 'lucide-react'
+import { Clock, ExternalLink, FileText, Video, Mic2, MessageCircle, Radio } from 'lucide-react'
 import clsx from 'clsx'
 import { thinkingItems } from '@/lib/thinking-data'
 import type { ContentType } from '@/types'
@@ -12,8 +12,7 @@ const typeConfig: Record<ContentType, { label: string; badgeClass: string; icon:
   video:     { label: 'Video',     badgeClass: 'badge-video',     icon: Video },
   talk:      { label: 'Talk',      badgeClass: 'badge-talk',      icon: Mic2 },
   interview: { label: 'Interview', badgeClass: 'badge-interview', icon: MessageCircle },
-  report:    { label: 'Report',    badgeClass: 'badge-article',   icon: BarChart3 },
-  podcast:   { label: 'Podcast',   badgeClass: 'badge-talk',      icon: Mic2 },
+  podcast:   { label: 'Podcast',   badgeClass: 'badge-talk',      icon: Radio },
 }
 
 const filterTabs: { label: string; value: ContentType | 'all' }[] = [
@@ -22,7 +21,6 @@ const filterTabs: { label: string; value: ContentType | 'all' }[] = [
   { label: 'Videos', value: 'video' },
   { label: 'Talks', value: 'talk' },
   { label: 'Interviews', value: 'interview' },
-  { label: 'Reports', value: 'report' },
 ]
 
 export function ThinkingGrid() {

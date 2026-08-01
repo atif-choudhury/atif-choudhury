@@ -68,7 +68,7 @@ export function BookingWidget() {
   const handleBookSlot = () => {
     if (!selectedDate || !selectedSlot) return
     const dateStr = format(selectedDate, 'yyyy-MM-dd')
-    router.push(`/contact?date=${dateStr}&time=${selectedSlot}&type=speaking`)
+    router.push(`/book?date=${dateStr}&time=${selectedSlot}`)
   }
 
   return (

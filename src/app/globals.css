@@ -196,3 +196,11 @@
     @apply sr-only;
   }
 }
+
+/* ─── Form input utility ─────────────────────────────────────────────────── */
+.input-field {
+  @apply w-full rounded-xl border border-border-subtle bg-white px-4 py-3;
+  @apply font-sans text-body-md text-navy placeholder:text-text-muted;
+  @apply focus:outline-none focus:ring-2 focus:ring-teal focus:border-teal;
+  @apply transition-colors duration-150;
+}

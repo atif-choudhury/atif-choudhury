@@ -182,7 +182,7 @@ export default function AboutPage() {
                     </div>
                   ))}
                 </dl>
-                <Link href="/contact" className="btn-primary w-full justify-center">
+                <Link href="/book" className="btn-primary w-full justify-center">
                   Book a conversation
                 </Link>
               </div>
@@ -330,7 +330,7 @@ export default function AboutPage() {
               Explore speaking topics
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link href="/contact" className="btn-outline-teal border-white text-white hover:bg-white hover:text-navy">
+            <Link href="/book" className="btn-outline-teal border-white text-white hover:bg-white hover:text-navy">
               Book a conversation
             </Link>
           </div>

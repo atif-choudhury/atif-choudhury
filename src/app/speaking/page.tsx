@@ -174,7 +174,7 @@ export default function SpeakingPage() {
                 rigorous thinking, and a commitment to practical action.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link href="/contact?type=speaking" className="btn-primary">
+                <Link href="/book" className="btn-primary">
                   Invite Atif to speak
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
@@ -382,7 +382,7 @@ export default function SpeakingPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
-              href="/contact?type=speaking"
+              href="/book"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-sans font-semibold text-body-sm bg-white text-teal hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal transition-colors duration-150"
             >
               Invite Atif to speak

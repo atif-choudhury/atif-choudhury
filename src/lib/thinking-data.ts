@@ -50,6 +50,30 @@ export const thinkingItems: ThinkingItem[] = [
     image: '/images/thinking/building-inclusive-organisations.webp',
     featured: true,
   },
+  {
+    id: 'we-stand-at-the-precipice-featured',
+    type: 'article',
+    title: 'We Stand at the Precipice',
+    publication: 'Calling All Minds',
+    date: '2025-10',
+    readTime: '12 min read',
+    excerpt: 'We stand at the precipice, where human-centred solutions must rise to meet human-centred needs. The next revolution in equity will be led not by technology alone.',
+    href: 'https://callingallminds.com/insights/we-stand-at-the-precipice',
+    image: '/images/thinking/we-stand-at-the-precipice.webp',
+    featured: true,
+  },
+  {
+    id: 'beyond-productivity-featured',
+    type: 'article',
+    title: 'Beyond Productivity: The True Economics of Neuroinclusion',
+    publication: 'Calling All Minds',
+    date: '2026-01',
+    readTime: '8 min read',
+    excerpt: 'Rethinking access, psychological safety, and the society we are choosing to build. Written for the International Neurodiversity Conference 2026.',
+    href: 'https://callingallminds.com/insights/beyond-productivity',
+    image: '/images/thinking/beyond-productivity-neuroinclusion.webp',
+    featured: true,
+  },
 
   // ─── ATIF'S CAM ARTICLES ────────────────────────────────────────────────────
   {
