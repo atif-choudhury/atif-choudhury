@@ -49,7 +49,7 @@ export function FeaturedThinking() {
             </h2>
           </div>
           <Link href="/thinking" className="btn-text flex-shrink-0">
-            View all
+            View all thinking
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>

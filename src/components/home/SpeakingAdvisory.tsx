@@ -59,7 +59,6 @@ export function SpeakingAdvisory() {
                   <button
                     onClick={scrollToWidget}
                     className="group w-full text-left flex items-center gap-4 p-4 rounded-xl border border-border-subtle bg-white hover:border-teal/40 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 transition-all duration-200"
-                    aria-label={`${title} — scroll to booking calendar`}
                   >
                     <div
                       className="flex-shrink-0 w-10 h-10 rounded-full bg-teal-lighter flex items-center justify-center"

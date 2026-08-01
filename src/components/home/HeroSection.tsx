@@ -53,7 +53,7 @@ export function HeroSection() {
             </div>
 
             <Link href="/thinking" className="btn-text">
-              Read Atif&apos;s work
+              View all thinking
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
