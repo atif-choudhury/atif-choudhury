@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { EmailClient } from '@azure/communication-email'
-import DOMPurify from 'isomorphic-dompurify'
 import { z } from 'zod'
+import { sanitise } from '@/lib/sanitise'
 
 // ============================================================
 // Rate limiting
@@ -39,9 +39,7 @@ const contactSchema = z.object({
   website: z.string().max(0).optional(),
 })
 
-function sanitise(value: string): string {
-  return DOMPurify.sanitize(value, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] }).trim()
-}
+
 
 const enquiryTypeLabels: Record<string, string> = {
   speaking: 'Speaking / Event',

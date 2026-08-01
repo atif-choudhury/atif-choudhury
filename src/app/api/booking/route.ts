@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { google } from 'googleapis'
 import { EmailClient } from '@azure/communication-email'
-import DOMPurify from 'isomorphic-dompurify'
 import { z } from 'zod'
+import { sanitise } from '@/lib/sanitise'
 import { getCalendarAuth } from '@/lib/google-calendar'
 
 // Rate limiting
@@ -34,9 +34,7 @@ const bookingSchema = z.object({
   website: z.string().max(0).optional(),           // Honeypot
 })
 
-function sanitise(v: string) {
-  return DOMPurify.sanitize(v, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] }).trim()
-}
+
 
 const enquiryLabels: Record<string, string> = {
   speaking: 'Speaking / Event',
