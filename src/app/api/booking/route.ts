@@ -3,7 +3,7 @@ import { google } from 'googleapis'
 import { EmailClient } from '@azure/communication-email'
 import DOMPurify from 'isomorphic-dompurify'
 import { z } from 'zod'
-import { getCalendarAuth } from '../availability/route'
+import { getCalendarAuth } from '@/lib/google-calendar'
 
 // Rate limiting
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>()

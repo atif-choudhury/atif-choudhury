@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { google } from 'googleapis'
 import { startOfDay, endOfDay, parseISO, isWeekend } from 'date-fns'
+import { getCalendarAuth } from '@/lib/google-calendar'
 
 // Rate limiting
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>()
@@ -31,20 +32,6 @@ function generateSlots(date: Date): string[] {
     }
   }
   return slots
-}
-
-// Shared auth helper — used by both availability and booking routes
-export function getCalendarAuth() {
-  return new google.auth.JWT({
-    email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-    key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-    // Request both read and write scopes so the same credentials
-    // can check availability AND create booking events
-    scopes: [
-      'https://www.googleapis.com/auth/calendar.readonly',
-      'https://www.googleapis.com/auth/calendar.events',
-    ],
-  })
 }
 
 export async function GET(request: NextRequest) {
