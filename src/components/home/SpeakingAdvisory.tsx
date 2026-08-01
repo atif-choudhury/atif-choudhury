@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Calendar, Mic, Users } from 'lucide-react'
+import { BookingWidget } from './BookingWidget'
 
 const engagements = [
   {
@@ -74,42 +75,9 @@ export function SpeakingAdvisory() {
             </ul>
           </div>
 
-          {/* Right — booking widget placeholder */}
+          {/* Right — live booking widget */}
           <div>
-            <div className="bg-white rounded-2xl shadow-card border border-border-subtle p-6">
-              <h3 className="font-serif font-bold text-display-sm text-navy mb-1">
-                Book a conversation
-              </h3>
-              <p className="font-sans text-body-sm text-text-secondary mb-5">
-                Choose a time that works for you.
-              </p>
-
-              {/* Inline Google Calendar booking widget */}
-              <div
-                className="rounded-xl overflow-hidden border border-border-subtle"
-                style={{ minHeight: '400px' }}
-              >
-                <iframe
-                  src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1placeholder?gv=true"
-                  title="Book a conversation with Atif Choudhury"
-                  width="100%"
-                  height="400"
-                  frameBorder="0"
-                  className="w-full"
-                  aria-label="Google Calendar booking widget — select a date and time to book a conversation with Atif"
-                />
-              </div>
-
-              <p className="font-sans text-body-sm text-text-muted mt-3 text-center">
-                Prefer email?{' '}
-                <a
-                  href="mailto:atif@callingallminds.com"
-                  className="text-teal hover:text-teal-dark underline underline-offset-2"
-                >
-                  atif@callingallminds.com
-                </a>
-              </p>
-            </div>
+            <BookingWidget />
           </div>
         </div>
       </div>
