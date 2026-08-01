@@ -47,7 +47,7 @@ export const thinkingItems: ThinkingItem[] = [
     readTime: '7 min read',
     excerpt: 'How the right assistive and adaptive tools can remove friction, unlock participation, and transform lives.',
     href: 'https://callingallminds.com/',
-    image: '/images/thinking/assistive-technology-human-potential.webp',
+    image: '/images/thinking/atif-advisory-session.webp',
     featured: true,
   },
   {
@@ -71,7 +71,7 @@ export const thinkingItems: ThinkingItem[] = [
     readTime: 'PDF',
     excerpt: 'A comprehensive report on how organisations that embed accessibility as infrastructure outperform those that treat it as compliance.',
     href: 'https://callingallminds.com/',
-    image: '/images/thinking/accessibility-advantage-report.webp',
+    image: '/images/thinking/atif-speaking-talk.webp',
     featured: true,
   },
 

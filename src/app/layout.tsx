@@ -108,14 +108,13 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className={`${inter.variable} ${playfair.variable}`}>
       <head>
-        {/* AXS Toolbar — API key injected via env variable */}
-        {process.env.NEXT_PUBLIC_AXS_TOOLBAR_API_KEY && (
-          <script
-            src={`https://cdn.axstoolbar.com/widget.js?key=${process.env.NEXT_PUBLIC_AXS_TOOLBAR_API_KEY}`}
-            async
-            defer
-          />
-        )}
+        {/* AXS Accessibility Toolbar */}
+        <script
+          src="https://callingallminds.com/widget/axs-toolbar.js"
+          data-key="axs_live_xpKFlfq7x2jLQwKpgXCoP81jm5YDDSru"
+          async
+          defer
+        />
         {/* Structured Data — Person */}
         <script
           type="application/ld+json"
