@@ -37,6 +37,4 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Sitemap (generated at build time)
-public/sitemap*.xml
-public/robots.txt
+# Sitemap and robots.txt are committed directly to public/
