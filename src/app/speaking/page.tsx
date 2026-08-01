@@ -160,13 +160,13 @@ export default function SpeakingPage() {
         <div className="container-content">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <p className="section-label text-teal-light mb-3">Speaking</p>
+              <p className="section-label text-teal mb-3">Speaking</p>
               <h1
                 id="speaking-heading"
                 className="font-serif text-display-xl text-white mb-5 text-balance"
               >
                 Keynotes, workshops, and conversations that create change
-                <span className="text-teal-light" aria-hidden="true">.</span>
+                <span className="text-teal" aria-hidden="true">.</span>
               </h1>
               <p className="font-sans text-body-lg text-white/75 mb-8 max-w-prose-wide">
                 Atif speaks to audiences around the world on inclusion, neurodiversity,

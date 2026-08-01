@@ -268,46 +268,61 @@ export function BookingFlow() {
             </button>
           </div>
 
-          {/* Day headers */}
-          <div className="grid grid-cols-7 mb-0.5">
-            {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => (
-              <div key={d} className="text-center font-sans text-xs text-text-muted py-1">{d}</div>
-            ))}
-          </div>
-
-          {/* Calendar grid — compact cells */}
-          <div className="grid grid-cols-7" role="grid" aria-label={`Calendar for ${format(currentMonth, 'MMMM yyyy')}`}>
-            {Array.from({ length: startPadding }).map((_, i) => <div key={`pad-${i}`} role="gridcell" />)}
-            {days.map(day => {
-              const isPast = isBefore(day, today)
-              const isWknd = isWeekend(day)
-              const dateStr = format(day, 'yyyy-MM-dd')
-              const hasSlots = monthAvailability[dateStr]
-              const fullyBooked = !loadingMonth && !isWknd && !isPast && hasSlots === false
-              const isDisabled = isPast || isWknd || fullyBooked
-              const isSelected = selectedDate ? isSameDay(day, selectedDate) : false
-              const isToday = isSameDay(day, today)
-              return (
-                <div key={day.toISOString()} role="gridcell" className="p-0.5">
-                  <button
-                    onClick={() => handleDateClick(day)}
-                    disabled={isDisabled}
-                    aria-label={`${format(day, 'EEEE d MMMM yyyy')}${fullyBooked ? ' — fully booked' : ''}`}
-                    aria-pressed={isSelected}
-                    className={clsx(
-                      'w-full aspect-square rounded-lg text-center font-sans text-sm transition-colors duration-150',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1',
-                      isSelected && 'bg-teal text-white font-semibold',
-                      isToday && !isSelected && 'border-2 border-teal text-teal font-semibold',
-                      !isDisabled && !isSelected && !isToday && 'hover:bg-teal-lighter text-navy cursor-pointer',
-                      isDisabled && 'text-text-muted cursor-not-allowed opacity-30',
-                    )}
-                  >
-                    {format(day, 'd')}
-                  </button>
-                </div>
-              )
-            })}
+          {/* Calendar grid — correct ARIA: grid > rowgroup > row > gridcell */}
+          <div role="grid" aria-label={`Calendar for ${format(currentMonth, 'MMMM yyyy')}`}>
+            <div role="rowgroup">
+              <div role="row" className="grid grid-cols-7 mb-0.5">
+                {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => (
+                  <div key={d} role="columnheader" aria-label={d} className="text-center font-sans text-xs text-text-muted py-1">{d}</div>
+                ))}
+              </div>
+            </div>
+            <div role="rowgroup">
+              {(() => {
+                const allCells = [
+                  ...Array.from({ length: startPadding }, (_, i) => ({ type: 'pad' as const, key: `pad-${i}` })),
+                  ...days.map((day) => ({ type: 'day' as const, day, key: day.toISOString() })),
+                ]
+                const calRows: typeof allCells[] = []
+                for (let i = 0; i < allCells.length; i += 7) calRows.push(allCells.slice(i, i + 7))
+                return calRows.map((row, ri) => (
+                  <div key={ri} role="row" className="grid grid-cols-7">
+                    {row.map((cell) => {
+                      if (cell.type === 'pad') return <div key={cell.key} role="gridcell" aria-hidden="true" className="p-0.5" />
+                      const { day } = cell
+                      const isPast = isBefore(day, today)
+                      const isWknd = isWeekend(day)
+                      const dateStr = format(day, 'yyyy-MM-dd')
+                      const hasSlots = monthAvailability[dateStr]
+                      const fullyBooked = !loadingMonth && !isWknd && !isPast && hasSlots === false
+                      const isDisabled = isPast || isWknd || fullyBooked
+                      const isSelected = selectedDate ? isSameDay(day, selectedDate) : false
+                      const isToday = isSameDay(day, today)
+                      return (
+                        <div key={cell.key} role="gridcell" className="p-0.5">
+                          <button
+                            onClick={() => handleDateClick(day)}
+                            disabled={isDisabled}
+                            aria-label={`${format(day, 'EEEE d MMMM yyyy')}${fullyBooked ? ' — fully booked' : ''}`}
+                            aria-pressed={isSelected}
+                            className={clsx(
+                              'w-full aspect-square rounded-lg text-center font-sans text-sm transition-colors duration-150',
+                              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1',
+                              isSelected && 'bg-teal text-white font-semibold',
+                              isToday && !isSelected && 'border-2 border-teal text-teal font-semibold',
+                              !isDisabled && !isSelected && !isToday && 'hover:bg-teal-lighter text-navy cursor-pointer',
+                              isDisabled && 'text-text-muted cursor-not-allowed opacity-30',
+                            )}
+                          >
+                            {format(day, 'd')}
+                          </button>
+                        </div>
+                      )
+                    })}
+                  </div>
+                ))
+              })()}
+            </div>
           </div>
 
           <p className="font-sans text-xs text-text-muted mt-3 text-center">

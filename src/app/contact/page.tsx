@@ -68,7 +68,7 @@ export default function ContactPage() {
         aria-labelledby="contact-heading"
       >
         <div className="container-content max-w-3xl">
-          <p className="section-label text-teal-light mb-3">Get in touch</p>
+          <p className="section-label text-teal mb-3">Get in touch</p>
           <h1
             id="contact-heading"
             className="font-serif text-display-xl text-white mb-4 text-balance"

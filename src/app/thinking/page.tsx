@@ -23,7 +23,7 @@ export default function ThinkingPage() {
         aria-labelledby="thinking-heading"
       >
         <div className="container-content max-w-3xl">
-          <p className="section-label text-teal-light mb-3">Thinking</p>
+          <p className="section-label text-teal mb-3">Thinking</p>
           <h1
             id="thinking-heading"
             className="font-serif text-display-xl text-white mb-4 text-balance"

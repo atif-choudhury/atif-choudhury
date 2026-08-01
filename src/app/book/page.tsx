@@ -12,7 +12,7 @@ export default function BookPage() {
       {/* Page header */}
       <section className="bg-navy text-white py-14 md:py-20">
         <div className="container-content max-w-3xl">
-          <p className="section-label text-teal-lighter mb-3">Speaking, advisory &amp; strategic conversations</p>
+          <p className="section-label text-teal mb-3">Speaking, advisory &amp; strategic conversations</p>
           <h1 className="font-serif text-display-xl text-white mb-4">
             Book a conversation<span className="text-teal">.</span>
           </h1>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
+import Script from 'next/script'
 import './globals.css'
 import { Navigation } from '@/components/layout/Navigation'
 import { Footer } from '@/components/layout/Footer'
@@ -117,13 +118,6 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className={`${inter.variable} ${playfair.variable}`}>
       <head>
-        {/* AXS Accessibility Toolbar */}
-        <script
-          src="https://callingallminds.com/widget/axs-toolbar.js"
-          data-key="axs_live_xpKFlfq7x2jLQwKpgXCoP81jm5YDDSru"
-          async
-          defer
-        />
         {/* Structured Data — Person */}
         <script
           type="application/ld+json"
@@ -174,6 +168,12 @@ export default function RootLayout({
           <Footer />
           <CookieConsent />
         </AnalyticsProvider>
+        {/* AXS Accessibility Toolbar — afterInteractive ensures DOM is ready */}
+        <Script
+          src="https://callingallminds.com/widget/axs-toolbar.js"
+          data-key="axs_live_xpKFlfq7x2jLQwKpgXCoP81jm5YDDSru"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )

@@ -78,13 +78,13 @@ export default function CallingAllMindsPage() {
         aria-labelledby="cam-heading"
       >
         <div className="container-content max-w-4xl">
-          <p className="section-label text-teal-light mb-3">Current work</p>
+          <p className="section-label text-teal mb-3">Current work</p>
           <h1
             id="cam-heading"
             className="font-serif text-display-xl text-white mb-5 text-balance"
           >
             Calling All Minds
-            <span className="text-teal-light" aria-hidden="true">.</span>
+            <span className="text-teal" aria-hidden="true">.</span>
           </h1>
           <p className="font-sans text-body-lg text-white/75 mb-8 max-w-prose-wide">
             Where inclusive practice, assistive technology and intelligent systems come together

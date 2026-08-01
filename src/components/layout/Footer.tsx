@@ -62,7 +62,7 @@ export function Footer() {
           <div className="max-w-lg">
             <h2 className="font-serif text-display-md text-white mb-3">
               Better systems begin<br />
-              <span className="text-teal-light">with better questions.</span>
+              <span className="text-white">with better questions.</span>
             </h2>
             <p className="font-sans text-body-md text-white/75">
               For speaking, advisory work, partnerships or media enquiries.
