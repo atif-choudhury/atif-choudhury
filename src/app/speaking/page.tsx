@@ -7,13 +7,13 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Speaking — Keynotes, Workshops & Advisory',
+  title: 'Speaking & Advisory | Book Atif Choudhury',
   description:
-    'Atif Choudhury speaks on neurodiversity, The Anticipatory Welcome, accessibility as infrastructure, anti-racism, intersectionality, and inclusion beyond the Western lens. Available globally for keynotes, workshops, and panels.',
+    'Book Atif Choudhury for keynotes, workshops & panels on neurodiversity, The Anticipatory Welcome, accessibility as infrastructure, and inclusion. Available globally.',
   alternates: { canonical: 'https://atifchoudhury.com/speaking' },
   openGraph: {
-    title: 'Speaking — Atif Choudhury',
-    description: 'Keynotes, workshops, and advisory conversations on inclusion, neurodiversity, and systems change.',
+    title: 'Speaking & Advisory | Atif Choudhury',
+    description: 'Keynotes, workshops and advisory conversations on inclusion, neurodiversity and systems change.',
     url: 'https://atifchoudhury.com/speaking',
   },
 }

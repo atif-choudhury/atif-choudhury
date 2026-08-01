@@ -3,13 +3,13 @@ import { ThinkingGrid } from './ThinkingGrid'
 import { Download, Mail } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Thinking — Articles, Videos & Talks',
+  title: 'Thinking | Articles, Talks & Interviews by Atif Choudhury',
   description:
-    "Atif Choudhury's published articles, keynote talks, video interviews, and reports on neurodiversity, accessibility, inclusion, and systems change.",
+    "Atif Choudhury's articles, keynote talks, video interviews & podcasts on neurodiversity, accessibility, inclusion and systems change.",
   alternates: { canonical: 'https://atifchoudhury.com/thinking' },
   openGraph: {
-    title: 'Thinking — Atif Choudhury',
-    description: 'Articles, research, and insights on inclusion, neurodiversity, and systems change.',
+    title: 'Thinking | Atif Choudhury',
+    description: 'Articles, talks and insights on inclusion, neurodiversity and systems change.',
     url: 'https://atifchoudhury.com/thinking',
   },
 }

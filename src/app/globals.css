@@ -89,7 +89,7 @@
   .btn-primary {
     @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-sans font-semibold text-body-sm;
     @apply bg-teal text-white;
-    @apply hover:bg-teal-dark active:bg-teal-dark;
+    @apply hover:bg-teal-dark hover:text-white hover:font-bold active:bg-teal-dark;
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2;
     @apply transition-colors duration-150;
     /* Ensure 7:1 contrast: white on #005F5F = 8.59:1 ✓ */

@@ -11,6 +11,7 @@ const navLinks = [
   { href: '/thinking', label: 'Thinking' },
   { href: '/speaking', label: 'Speaking' },
   { href: '/calling-all-minds', label: 'Calling All Minds' },
+  { href: '/contact', label: 'Contact' },
 ]
 
 export function Navigation() {

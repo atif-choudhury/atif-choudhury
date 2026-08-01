@@ -176,7 +176,7 @@ export async function POST(request: NextRequest) {
       ${organisation ? `<tr><td style="padding: 8px 0; font-weight: 600;">Organisation</td><td>${organisation}</td></tr>` : ''}
     </table>
     <p style="margin: 0 0 8px;">You should also receive a Google Calendar invite shortly.</p>
-    <p style="margin: 0 0 16px;">If you need to reschedule or have any questions, please email <a href="mailto:atif@callingallminds.com" style="color: #005F5F;">atif@callingallminds.com</a>.</p>
+    <p style="margin: 0 0 16px;">If you need to reschedule or have any questions, please email <a href="mailto:atif@callingallminds.com" style="color: #1B2A4A; text-decoration: underline;">atif@callingallminds.com</a>.</p>
     <p style="margin: 0;">Looking forward to speaking with you.</p>
   </div>
   <p style="font-size: 12px; color: #5A6A85; margin-top: 16px; text-align: center;">atifchoudhury.com</p>
@@ -195,7 +195,7 @@ export async function POST(request: NextRequest) {
   <div style="background: #F8F5F0; padding: 24px; border: 1px solid #D4CFC8; border-top: none; border-radius: 0 0 8px 8px;">
     <table style="width: 100%; border-collapse: collapse;">
       <tr><td style="padding: 8px 0; font-weight: 600; width: 140px;">Name</td><td>${name}</td></tr>
-      <tr><td style="padding: 8px 0; font-weight: 600;">Email</td><td><a href="mailto:${email}" style="color: #005F5F;">${email}</a></td></tr>
+      <tr><td style="padding: 8px 0; font-weight: 600;">Email</td><td><a href="mailto:${email}" style="color: #1B2A4A; text-decoration: underline;">${email}</a></td></tr>
       ${organisation ? `<tr><td style="padding: 8px 0; font-weight: 600;">Organisation</td><td>${organisation}</td></tr>` : ''}
       <tr><td style="padding: 8px 0; font-weight: 600;">Date</td><td>${formattedDate}</td></tr>
       <tr><td style="padding: 8px 0; font-weight: 600;">Time</td><td>${formattedTime}</td></tr>

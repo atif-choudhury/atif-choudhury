@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { BookingFlow } from './BookingFlow'
 
 export const metadata: Metadata = {
-  title: 'Book a Conversation',
-  description: 'Book a 15-minute conversation with Atif Choudhury — inclusive systems thinker, speaker and advisor.',
+  title: 'Book a Conversation | Atif Choudhury',
+  description: 'Book a 15-minute conversation with Atif Choudhury. Available for speaking, advisory and strategic discussions on inclusion, neurodiversity and disability.',
 }
 
 export default function BookPage() {

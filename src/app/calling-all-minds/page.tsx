@@ -3,13 +3,13 @@ import Link from 'next/link'
 import { ArrowRight, Shield, Wrench, ClipboardList, Users, BookOpen, Headphones } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Calling All Minds — Atif\'s Current Work',
+  title: 'Calling All Minds | Atif Choudhury\'s Social Enterprise',
   description:
-    "Calling All Minds is Atif Choudhury's neuro-inclusion social enterprise, bringing together specialist training, 1-2-1 support, and accessibility technology including AXS Passport, AXS Toolbar, and AXS Audit.",
+    "Calling All Minds is Atif Choudhury's neuro-inclusion social enterprise. Specialist training, 1-2-1 support & accessibility technology: AXS Passport, AXS Toolbar, AXS Audit.",
   alternates: { canonical: 'https://atifchoudhury.com/calling-all-minds' },
   openGraph: {
-    title: 'Calling All Minds — Atif Choudhury',
-    description: "Where inclusive practice, assistive technology and intelligent systems come together.",
+    title: 'Calling All Minds | Atif Choudhury',
+    description: 'Where inclusive practice, assistive technology and intelligent systems come together.',
     url: 'https://atifchoudhury.com/calling-all-minds',
   },
 }

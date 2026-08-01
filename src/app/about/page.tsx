@@ -4,13 +4,13 @@ import Link from 'next/link'
 import { ArrowRight, Award, Briefcase, Users, Globe } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'About Atif Choudhury',
+  title: 'About | Atif Choudhury — Speaker, Advisor & Social Entrepreneur',
   description:
-    'Three decades of driving systemic change. Atif Choudhury is a social entrepreneur, keynote speaker, and advisor with lived experience of neurodiversity and a career spanning disability rights, fair trade, and inclusive technology.',
+    'Three decades driving systemic change. Social entrepreneur, keynote speaker & advisor with lived experience of neurodiversity, disability rights, and inclusive technology.',
   alternates: { canonical: 'https://atifchoudhury.com/about' },
   openGraph: {
-    title: 'About Atif Choudhury',
-    description: 'Three decades of driving systemic change in disability rights, neurodiversity, and inclusive technology.',
+    title: 'About Atif Choudhury | Speaker, Advisor & Social Entrepreneur',
+    description: 'Three decades driving systemic change in disability rights, neurodiversity, and inclusive technology.',
     url: 'https://atifchoudhury.com/about',
   },
 }

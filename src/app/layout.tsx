@@ -31,11 +31,20 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://atifchoudhury.com'),
   title: {
-    default: 'Atif Choudhury — Inclusive Systems Thinker, Speaker & Advisor',
+    default: 'Atif Choudhury | Inclusive Systems Thinker & Speaker',
     template: '%s | Atif Choudhury',
   },
   description:
-    'Atif Choudhury is an inclusive systems thinker, keynote speaker, and advisor helping organisations design better futures for disabled and neurodivergent people through technology, culture and practical change.',
+    'Inclusive systems thinker, keynote speaker & advisor. Helping organisations design better futures for disabled & neurodivergent people through technology, culture and change.',
+  icons: {
+    icon: [
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    other: [{ rel: 'manifest', url: '/site.webmanifest' }],
+  },
   keywords: [
     'Atif Choudhury',
     'neurodiversity keynote speaker',
