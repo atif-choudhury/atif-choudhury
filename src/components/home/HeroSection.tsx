@@ -40,7 +40,7 @@ export function HeroSection() {
             <div className="flex flex-col sm:flex-row gap-3 mb-6">
               <Link href="/book" className="btn-primary">
                 <Calendar size={17} aria-hidden="true" />
-                Book a conversation
+                Arrange a call
               </Link>
               <Link
                 href="https://callingallminds.com"

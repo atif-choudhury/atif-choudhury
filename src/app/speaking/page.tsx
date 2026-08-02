@@ -7,9 +7,9 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Speaking & Advisory | Book Atif Choudhury',
+  title: 'Speaking & Advisory | Invite Atif Choudhury',
   description:
-    'Book Atif Choudhury for keynotes, workshops & panels on neurodiversity, The Anticipatory Welcome, accessibility as infrastructure, and inclusion. Available globally.',
+    'Invite Atif Choudhury for keynotes, workshops & panels on neurodiversity, The Anticipatory Welcome, accessibility as infrastructure, and inclusion. Available globally.',
   alternates: { canonical: 'https://atifchoudhury.com/speaking' },
   openGraph: {
     title: 'Speaking & Advisory | Atif Choudhury',

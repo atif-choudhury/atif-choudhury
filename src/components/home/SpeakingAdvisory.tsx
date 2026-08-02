@@ -5,7 +5,7 @@ import { Calendar, Mic, Users, ArrowRight } from 'lucide-react'
 const engagements = [
   {
     icon: Calendar,
-    title: 'Book Atif',
+    title: 'Arrange a call',
     description: 'Schedule a conversation',
   },
   {
@@ -70,7 +70,7 @@ export function SpeakingAdvisory() {
 
             <Link href="/book" className="btn-primary inline-flex">
               <Calendar size={17} aria-hidden="true" />
-              Book Atif
+              Arrange a call
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>

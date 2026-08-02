@@ -138,7 +138,7 @@ export default function AboutPage() {
               </p>
               <p className="font-sans text-body-lg text-text-secondary">
                 Today, Atif leads Calling All Minds as CEO, co-chairs Zaytoun CiC, advises the
-                WHO and NHS England, and serves as a Trustee of Disability Rights UK. He is
+                WHO and NHS England, and is a former Trustee of Disability Rights UK (2019–2025). He is
                 available for keynote speaking, executive workshops, strategic advisory
                 conversations, and panel discussions globally.
               </p>
@@ -156,7 +156,7 @@ export default function AboutPage() {
                 <h3 className="font-serif font-bold text-display-sm text-navy">Key facts</h3>
                 <dl className="space-y-4">
                   {[
-                    { term: 'Based in', detail: 'London, UK' },
+                    { term: 'Based in', detail: 'Brighton, working across London and globally' },
                     { term: 'Available for', detail: 'Global keynotes, workshops, advisory' },
                     { term: 'Lived experience', detail: 'Dyslexia, ADHD' },
                     { term: 'Heritage', detail: 'Second-generation Bengali' },
@@ -183,7 +183,7 @@ export default function AboutPage() {
                   ))}
                 </dl>
                 <Link href="/book" className="btn-primary w-full justify-center">
-                  Book a conversation
+                  Arrange a call
                 </Link>
               </div>
             </aside>
@@ -331,7 +331,7 @@ export default function AboutPage() {
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link href="/book" className="btn-outline-teal border-white text-white hover:bg-white hover:text-navy">
-              Book a conversation
+              Arrange a call
             </Link>
           </div>
         </div>

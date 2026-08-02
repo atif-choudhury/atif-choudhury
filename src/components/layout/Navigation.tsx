@@ -121,7 +121,7 @@ export function Navigation() {
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center">
           <Link href="/book" className="btn-primary text-sm px-5 py-2.5">
-            Book Atif
+            Arrange a call
           </Link>
         </div>
 
@@ -168,7 +168,7 @@ export function Navigation() {
             ))}
             <li className="pt-2">
               <Link href="/book" className="btn-primary w-full justify-center">
-                Book Atif
+                Arrange a call
               </Link>
             </li>
           </ul>

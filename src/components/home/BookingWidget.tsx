@@ -74,7 +74,7 @@ export function BookingWidget() {
   return (
     <div className="bg-white rounded-2xl shadow-card border border-border-subtle p-6">
       <h3 className="font-serif font-bold text-display-sm text-navy mb-1">
-        Book a conversation
+        Arrange a call
       </h3>
       <p className="font-sans text-body-sm text-text-secondary mb-5">
         Choose a time that works for you.

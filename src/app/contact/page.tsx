@@ -23,7 +23,7 @@ function XIcon({ size = 17 }: { size?: number }) {
 export const metadata: Metadata = {
   title: 'Book a Conversation — Contact Atif',
   description:
-    'Book a conversation with Atif Choudhury for speaking engagements, advisory support, media enquiries, or partnerships. Available globally for keynotes, workshops, and strategic conversations.',
+    'Arrange a call with Atif Choudhury for speaking engagements, advisory support, media enquiries, or partnerships. Available globally for keynotes, workshops, and strategic conversations.',
   alternates: { canonical: 'https://atifchoudhury.com/contact' },
   openGraph: {
     title: 'Book a Conversation — Atif Choudhury',
@@ -73,7 +73,7 @@ export default function ContactPage() {
             id="contact-heading"
             className="font-serif text-display-xl text-white mb-4 text-balance"
           >
-            Book a conversation.
+            Arrange a call.
           </h1>
           <p className="font-sans text-body-lg text-white/75 max-w-prose-wide">
             For speaking engagements, advisory conversations, media enquiries, or partnerships.

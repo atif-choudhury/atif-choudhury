@@ -74,7 +74,7 @@ export function Footer() {
               href="/book"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-sans font-semibold text-body-sm bg-teal text-white hover:bg-teal-dark hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy transition-colors duration-150"
             >
-              Book a conversation
+              Arrange a call
             </Link>
           </div>
         </div>

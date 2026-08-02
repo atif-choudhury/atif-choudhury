@@ -21,8 +21,8 @@ const credentials = [
   },
   {
     icon: Shield,
-    title: 'Trustee,',
-    subtitle: 'Disability Rights UK',
+    title: 'Former Trustee,',
+    subtitle: 'Disability Rights UK (2019–2025)',
     href: 'https://www.disabilityrightsuk.org/',
   },
   {
