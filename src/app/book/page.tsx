@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import { BookingFlow } from './BookingFlow'
 
 export const metadata: Metadata = {
-  title: 'Book a Conversation | Atif Choudhury',
-  description: 'Book a 15-minute conversation with Atif Choudhury. Available for speaking, advisory and strategic discussions on inclusion, neurodiversity and disability.',
+  title: 'Arrange a Call | Atif Choudhury',
+  description: 'Arrange a 15-minute conversation with Atif Choudhury. Available for speaking enquiries, advisory conversations, partnerships and media commentary.',
+  alternates: { canonical: 'https://atifchoudhury.com/book' },
 }
 
 export default function BookPage() {
@@ -17,9 +18,9 @@ export default function BookPage() {
             Arrange a call<span className="text-white/60">.</span>
           </h1>
           <p className="font-sans text-body-lg text-white/80 max-w-prose">
-            Choose a date and time that works for you. Atif is available for speaking enquiries,
-            advisory conversations, and strategic discussions on inclusion, neurodiversity,
-            disability and assistive technology.
+            Atif is available for speaking enquiries, advisory conversations, and strategic
+            discussions on inclusion, neurodiversity, disability, social enterprise and
+            assistive technology.
           </p>
         </div>
       </section>

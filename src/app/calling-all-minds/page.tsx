@@ -18,27 +18,27 @@ const axsProducts = [
   {
     icon: Shield,
     title: 'AXS Passport',
-    tagline: 'Digital accessibility passporting',
+    tagline: 'Barrier-first workplace infrastructure',
     description:
-      'A digital passport that captures an individual\'s accessibility needs and preferences, making it easy to share with employers, services, and organisations — removing the need to repeatedly explain requirements.',
+      'A barrier-first approach to workplace adjustments. AXS Passport captures what people need and removes barriers before they become problems — without requiring repeated disclosure or justification.',
     href: 'https://axspassport.com',
     cta: 'Learn about AXS Passport',
   },
   {
     icon: Wrench,
     title: 'AXS Toolbar',
-    tagline: 'AI-powered accessibility overlay',
+    tagline: 'Accessibility across reading, language, focus and comprehension',
     description:
-      'An intelligent accessibility toolbar that can be added to any website, giving users control over how they experience digital content — from text size and contrast to reading aids and cognitive support.',
+      'An accessibility layer that can be added to any website, giving users control over how they experience digital content — across reading, language, focus, comprehension and navigation.',
     href: 'https://callingallminds.com/axs-toolbar',
     cta: 'Explore AXS Toolbar',
   },
   {
     icon: ClipboardList,
     title: 'AXS Audit',
-    tagline: 'Accessibility auditing and reporting',
+    tagline: 'Identifying and repairing barriers at source',
     description:
-      'Comprehensive accessibility audits that go beyond WCAG compliance to identify real barriers for real people — with actionable recommendations and ongoing monitoring.',
+      'Identifies and repairs accessibility barriers at source — with AI-powered remediation, reporting and accountability. Goes beyond WCAG compliance to address real barriers for real people.',
     href: 'https://callingallminds.com/axs-audit',
     cta: 'Explore AXS Audit',
   },
@@ -63,8 +63,8 @@ const camServices = [
 ]
 
 const impactStats = [
-  { value: '250,000+', label: 'individuals supported' },
-  { value: '200+', label: 'organisations worked with' },
+  { value: '250,000+', label: 'individuals supported (across Atif\'s career)' },
+  { value: '200+', label: 'organisations worked with (across Atif\'s career)' },
   { value: '30+', label: 'years of combined experience' },
   { value: '3', label: 'AXS technology products' },
 ]
@@ -129,8 +129,8 @@ export default function CallingAllMindsPage() {
               </h2>
               <div className="space-y-4">
                 <p className="font-sans text-body-lg text-text-secondary">
-                  Calling All Minds is a neuro-inclusion social enterprise founded and led by
-                  Atif Choudhury. We work with organisations to build genuinely inclusive
+                  Calling All Minds is a neuro-inclusion social enterprise led by
+                  Atif Choudhury as CEO. We work with organisations to build genuinely inclusive
                   environments where disabled and neurodivergent people can participate fully
                   and contribute at their best.
                 </p>
