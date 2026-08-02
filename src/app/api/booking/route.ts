@@ -98,18 +98,27 @@ export async function POST(request: NextRequest) {
   const message = sanitise(data.message)
   const enquiryLabel = enquiryLabels[data.enquiryType] || data.enquiryType
 
-  // Build event datetime strings in London timezone
-  // Use RFC 3339 format with explicit date/time — Google Calendar API
-  // handles the timezone via the timeZone field, not the ISO offset
+  // Build event datetime strings in London timezone with explicit UTC offset
   const [hour, minute] = data.time.split(':').map(Number)
   const endMinute = minute + 15
   const endHour = hour + Math.floor(endMinute / 60)
   const endMin = endMinute % 60
 
-  // Build datetime strings as YYYY-MM-DDTHH:MM:SS (no timezone offset)
-  // The timeZone field in the event tells Google Calendar which zone these are in
-  const startDateTimeStr = `${data.date}T${data.time}:00`
-  const endDateTimeStr = `${data.date}T${String(endHour).padStart(2, '0')}:${String(endMin).padStart(2, '0')}:00`
+  // Calculate London's UTC offset for this specific date (BST=+01:00, GMT=+00:00)
+  const testDate = new Date(`${data.date}T12:00:00Z`)
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London',
+    hour: '2-digit', hour12: false,
+  })
+  const londonHour = parseInt(formatter.format(testDate))
+  const offsetHours = londonHour - 12 // +1 for BST, 0 for GMT
+  const offsetStr = offsetHours >= 0
+    ? `+${String(offsetHours).padStart(2, '0')}:00`
+    : `-${String(Math.abs(offsetHours)).padStart(2, '0')}:00`
+
+  // RFC 3339 with explicit offset — Google Calendar will interpret correctly
+  const startDateTimeStr = `${data.date}T${data.time}:00${offsetStr}`
+  const endDateTimeStr = `${data.date}T${String(endHour).padStart(2, '0')}:${String(endMin).padStart(2, '0')}:00${offsetStr}`
 
   const formattedDate = new Date(`${data.date}T12:00:00`).toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
@@ -188,6 +197,7 @@ export async function POST(request: NextRequest) {
     </table>
     ${meetLink ? `<p style="margin: 0 0 12px;"><strong>Join via Google Meet:</strong> <a href="${meetLink}" style="color: #005F5F; text-decoration: underline;">${meetLink}</a></p>` : ''}
     <p style="margin: 0 0 8px;">The event has been added to Atif&apos;s calendar.</p>
+    ${message ? `<hr style="border: none; border-top: 1px solid #D4CFC8; margin: 16px 0;"><p style="margin: 0 0 4px; font-weight: 600;">Your message:</p><p style="margin: 0 0 16px; white-space: pre-wrap; line-height: 1.6; color: #5A6A85;">${message}</p>` : ''}
     <p style="margin: 0 0 16px;">If you need to reschedule or have any questions, please email <a href="mailto:atif@callingallminds.com" style="color: #005F5F; text-decoration: underline;">atif@callingallminds.com</a>.</p>
     <p style="margin: 0;">Looking forward to speaking with you.</p>
   </div>
