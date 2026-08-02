@@ -2,115 +2,115 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
-  Brain, Building2, Globe, Users, Layers, Mic,
+  Layers, Users, Globe, Leaf, Heart, TrendingUp,
   ArrowRight, Quote, CheckCircle2
 } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Speaking & Advisory | Invite Atif Choudhury',
   description:
-    'Invite Atif Choudhury for keynotes, workshops & panels on neurodiversity, The Anticipatory Welcome, accessibility as infrastructure, and inclusion. Available globally.',
+    'Invite Atif Choudhury for keynotes on systems change, social enterprise, neuroinclusion, solidarity, intersectionality and the economics of participation. Available globally.',
   alternates: { canonical: 'https://atifchoudhury.com/speaking' },
   openGraph: {
     title: 'Speaking & Advisory | Atif Choudhury',
-    description: 'Keynotes, workshops and advisory conversations on inclusion, neurodiversity and systems change.',
+    description: 'Keynotes, workshops and advisory conversations on systems change, social enterprise, neuroinclusion and solidarity.',
     url: 'https://atifchoudhury.com/speaking',
   },
 }
 
 const speakingTopics = [
   {
-    id: 'neurodiversity-inclusion',
-    icon: Brain,
-    title: 'Neurodiversity Inclusion',
+    id: 'good-intentions',
+    icon: Layers,
+    title: 'Good intentions are not infrastructure',
     description:
-      'Moving beyond awareness campaigns to build workplaces where neurodivergent people can genuinely thrive. Atif draws on lived experience and three decades of practice to challenge assumptions and offer practical frameworks.',
+      'Most organisations have values. Few have built the systems to practise them. I challenge leaders to close the gap between what they say and what people actually experience — across inclusion, accessibility, culture and public services.',
     outcomes: [
-      'Understand the business case for neurodiversity inclusion',
-      'Identify systemic barriers in hiring, management, and culture',
-      'Practical tools for creating neuroinclusive environments',
+      'Understand why intention without infrastructure fails',
+      'Identify where your systems contradict your values',
+      'Practical frameworks for turning policy into lived experience',
     ],
-    audience: 'HR leaders, D&I teams, senior leadership, all-staff',
-    formats: ['Keynote', 'Workshop', 'Panel', 'Fireside conversation'],
+    audience: 'Leadership teams, public sector, conference audiences',
+    formats: ['Keynote', 'Workshop', 'Advisory conversation'],
   },
   {
     id: 'anticipatory-welcome',
     icon: Users,
     title: 'The Anticipatory Welcome',
     description:
-      "Atif's original framework for designing inclusion before people arrive — not retrofitting it as an afterthought. This talk challenges organisations to rethink how they design systems, spaces, and cultures.",
+      'My original framework for designing inclusion before people arrive — not retrofitting it as an afterthought. This talk challenges organisations to stop asking people to disclose, justify and fight their way in, and start building systems that expect difference from the outset.',
     outcomes: [
       'Understand the difference between reactive and anticipatory inclusion',
-      'Apply the Anticipatory Welcome framework to your organisation',
-      'Build systems that expect and celebrate diversity',
+      'Apply the Anticipatory Welcome to workplace design and culture',
+      'Build systems that expect and celebrate neurodiversity and disability',
     ],
-    audience: 'Leadership teams, conference audiences, HR professionals',
+    audience: 'HR leaders, D&I teams, senior leadership, all-staff',
     formats: ['Keynote', 'Workshop', 'Masterclass'],
   },
   {
-    id: 'anti-racism',
-    icon: Layers,
-    title: 'Anti-Racism Training',
+    id: 'who-gets-to-participate',
+    icon: Globe,
+    title: 'Who gets to participate?',
     description:
-      'A practical, intersectional approach to anti-racism that goes beyond awareness to build the skills, systems, and culture needed for genuine change. Grounded in Atif\'s own experience as a second-generation Bengali.',
+      'Employment, poverty, technology, education and civil society all share the same design flaw: they were built for a narrow idea of who counts. I explore what participation really means — and what it takes to redesign systems so more people can be inside them.',
     outcomes: [
-      'Move from awareness to action on race equity',
-      'Understand intersectionality in practice',
-      'Build anti-racist policies and processes',
+      'Reframe inclusion as a participation and power question',
+      'Connect workforce exclusion to poverty, technology and policy',
+      'Design interventions that address root causes, not symptoms',
     ],
-    audience: 'Leadership teams, HR, all-staff, education sector',
-    formats: ['Workshop', 'Training programme', 'Keynote'],
+    audience: 'Policy makers, public sector, social enterprise, education',
+    formats: ['Keynote', 'Panel', 'Advisory conversation'],
   },
   {
-    id: 'intersectionality',
-    icon: Globe,
-    title: 'Intersectionality',
+    id: 'solidarity-made-practical',
+    icon: Leaf,
+    title: 'Solidarity made practical',
     description:
-      'How race, disability, class, and gender intersect — and why organisations that ignore this complexity will always fall short on inclusion. A nuanced, evidence-based exploration with practical implications.',
+      'From co-founding Zaytoun — the world\'s first Fairtrade Palestinian olive oil enterprise — to building disabled-led social enterprises, I show how values can become commerce, livelihoods and lasting infrastructure without losing their meaning.',
     outcomes: [
-      'Understand intersectionality beyond theory',
-      'Identify where single-axis approaches fail',
-      'Design more effective inclusion strategies',
+      'Understand how solidarity translates into sustainable enterprise',
+      'Learn from 20+ years of values-led business building',
+      'Apply social enterprise thinking to your own organisation',
     ],
-    audience: 'D&I professionals, policy makers, academic institutions',
-    formats: ['Keynote', 'Panel', 'Workshop', 'Academic lecture'],
+    audience: 'Social enterprise sector, ethical trade, leadership, investors',
+    formats: ['Keynote', 'Fireside conversation', 'Panel'],
   },
   {
     id: 'beyond-labels',
-    icon: Mic,
-    title: 'Beyond Labels',
+    icon: Heart,
+    title: 'Beyond labels: race, class, disability and belonging',
     description:
-      'Challenging the tendency to reduce people to their diagnoses, identities, or categories. This talk explores what it means to see the whole person — and why this matters for inclusion, management, and leadership.',
+      'Intersectionality is not a buzzword — it is the reality of most people\'s lives. As a British Bangladeshi, neurodivergent, care-experienced social entrepreneur, I explore what it means to lead from the edges and why single-axis approaches to inclusion always fall short.',
     outcomes: [
-      'Rethink how organisations categorise and support people',
-      'Build cultures of genuine belonging',
-      'Practical approaches to person-centred inclusion',
+      'Understand intersectionality beyond theory',
+      'Challenge single-axis D&I approaches',
+      'Build cultures of genuine belonging, not category management',
     ],
-    audience: 'Leadership, management, HR, education, healthcare',
-    formats: ['Keynote', 'Workshop', 'Panel'],
+    audience: 'Leadership, D&I professionals, policy makers, education',
+    formats: ['Keynote', 'Workshop', 'Panel', 'Academic lecture'],
   },
   {
-    id: 'inclusion-beyond-western-lens',
-    icon: Building2,
-    title: 'Inclusion Beyond the Western Lens',
+    id: 'economics-of-inclusion',
+    icon: TrendingUp,
+    title: 'The economics of inclusion',
     description:
-      'Most inclusion frameworks are built on Western, English-language assumptions. Atif challenges this, drawing on his work across cultures and his experience with Palestinian fair trade to offer a genuinely global perspective.',
+      'Workforce participation, retention, burnout, productivity and national policy are all connected. I make the economic case for inclusion — not as a moral argument dressed in numbers, but as a genuine analysis of what exclusion costs and what participation creates.',
     outcomes: [
-      'Understand the cultural limitations of mainstream inclusion models',
-      'Build more globally relevant inclusion strategies',
-      'Learn from non-Western approaches to community and belonging',
+      'Quantify the cost of exclusion in your organisation',
+      'Connect neuroinclusion to retention, productivity and innovation',
+      'Build the business case for systemic change',
     ],
-    audience: 'Global organisations, international conferences, policy makers',
-    formats: ['Keynote', 'Panel', 'Advisory conversation'],
+    audience: 'C-suite, finance leaders, HR directors, policy makers',
+    formats: ['Keynote', 'Executive workshop', 'Advisory conversation'],
   },
 ]
 
 const engagementFormats = [
   { title: 'Keynote Speaking', description: 'In-person and virtual, global. 30–90 minutes.' },
   { title: 'Executive & Leadership Workshops', description: 'Half-day or full-day, tailored to your organisation.' },
-  { title: 'Strategic Inclusion Consultancy', description: 'Ongoing advisory relationships and project-based work.' },
+  { title: 'Strategic Advisory', description: 'Ongoing advisory relationships and project-based work.' },
   { title: 'Panel Discussions & Fireside Conversations', description: 'Moderated or open format, in-person or virtual.' },
-  { title: 'Mentorship & Thought Leadership', description: 'Individual or group mentorship for D&I practitioners.' },
+  { title: 'Media Commentary', description: 'Connecting disability, work, race, poverty, technology and public policy.' },
 ]
 
 const testimonials = [
@@ -143,10 +143,9 @@ const testimonials = [
 const notableEngagements = [
   'United Nations', 'World Intellectual Property Organization (WIPO)', 'NHS England',
   'Royal Navy', 'Welsh Parliament / Senedd', 'Social Enterprise UK',
-  'Health & Wellbeing @ Work (NEC Birmingham, 2026)', 'International Neurodiversity Conference (Dubai, 2026)',
-  'Social Enterprise World Forum (2023)', 'Global ADHD Conference (2024)',
-  'Neurodiversity Pride Day (2025)', 'Neurodiversity in Business',
-  'Chinese Autism (Welsh Parliament)', 'EY Accessibility',
+  'Social Enterprise World Forum', 'Health & Wellbeing @ Work (NEC Birmingham)',
+  'International Neurodiversity Conference (Dubai)', 'Global ADHD Conference',
+  'Neurodiversity Pride Day', 'Neurodiversity in Business', 'EY Accessibility',
 ]
 
 export default function SpeakingPage() {
@@ -160,22 +159,20 @@ export default function SpeakingPage() {
         <div className="container-content">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <p className="section-label text-white/60 mb-3">Speaking</p>
+              <p className="section-label text-white/60 mb-3">Speaking &amp; Advisory</p>
               <h1
                 id="speaking-heading"
                 className="font-serif text-display-xl text-white mb-5 text-balance"
               >
-                Keynotes, workshops, and conversations that create change
+                Talks that shift rooms. Ideas that reshape systems
                 <span className="text-white/60" aria-hidden="true">.</span>
               </h1>
               <p className="font-sans text-body-lg text-white/75 mb-8 max-w-prose-wide">
-                Atif speaks to audiences around the world on inclusion, neurodiversity,
-                accessibility, and systems change. His talks are grounded in lived experience,
-                rigorous thinking, and a commitment to practical action.
+                I speak to audiences around the world about systems change, social enterprise, neuroinclusion, disability justice, race, solidarity and the future of work. My talks are grounded in three decades of building things — not just describing problems.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link href="/book" className="btn-primary">
-                  Invite Atif to speak
+                  Arrange a call
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link href="#topics" className="btn-outline-teal border-white text-white hover:bg-white hover:text-navy">
@@ -187,7 +184,7 @@ export default function SpeakingPage() {
               <div className="relative w-full max-w-md aspect-[3/2] rounded-2xl overflow-hidden">
                 <Image
                   src="/images/atif-speaking-hero.webp"
-                  alt="Atif Choudhury speaking at a conference, holding a microphone and engaging with the audience"
+                  alt="Atif Choudhury speaking at a conference"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 448px"
@@ -209,7 +206,7 @@ export default function SpeakingPage() {
           <div className="mb-10">
             <p className="section-label mb-3">Speaking topics</p>
             <h2 id="topics-heading" className="font-serif text-display-lg text-navy">
-              Six core topics. Endless conversations.
+              Six themes. One thread: building participation.
             </h2>
           </div>
 
@@ -278,7 +275,7 @@ export default function SpeakingPage() {
               </h2>
               <p className="font-sans text-body-lg text-text-secondary">
                 Every engagement is tailored to your organisation, audience, and objectives.
-                Atif works with event organisers, HR teams, leadership groups, and conference
+                I work with event organisers, leadership groups, and conference
                 producers to design the right format for your needs.
               </p>
             </div>
@@ -374,10 +371,10 @@ export default function SpeakingPage() {
       >
         <div className="container-content text-center max-w-2xl">
           <h2 id="booking-cta-heading" className="font-serif text-display-lg text-white mb-4">
-            Ready to book Atif?
+            Let&apos;s have a conversation
           </h2>
           <p className="font-sans text-body-lg text-white/80 mb-8">
-            Get in touch to discuss your event, workshop, or advisory need. Atif is available
+            Get in touch to discuss your event, workshop, or advisory need. I am available
             globally for in-person and virtual engagements.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -385,7 +382,7 @@ export default function SpeakingPage() {
               href="/book"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-sans font-semibold text-body-sm bg-white text-teal hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal transition-colors duration-150"
             >
-              Invite Atif to speak
+              Arrange a call
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <a
