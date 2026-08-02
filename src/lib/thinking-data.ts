@@ -66,6 +66,19 @@ export const thinkingItems: ThinkingItem[] = [
     featured: true,
   },
 
+  {
+    id: 'diversity-power-list-2025-26',
+    type: 'article',
+    title: 'Atif Choudhury Named on the Diversity Power List 2025/26',
+    publication: 'Diversity Power List',
+    date: '2026-01',
+    readTime: '3 min read',
+    excerpt: 'Atif Choudhury has been named on the Diversity Power List 2025/26, recognising the most influential people driving diversity, equity and inclusion across the UK.',
+    href: 'https://diversitypowerlist.com/atif-choudhury/',
+    image: '/images/thinking/diversity-power-list.webp',
+    featured: false,
+  },
+
   // ─── 2025 ────────────────────────────────────────────────────────────────────
   {
     id: 'we-stand-at-the-precipice',
