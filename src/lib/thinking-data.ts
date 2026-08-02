@@ -16,6 +16,7 @@ export const thinkingItems: ThinkingItem[] = [
     href: 'https://www.youtube.com/watch?v=qWhO7T-_MXM',
     image: '/images/thinking/beyond-awareness-global-accessibility.webp',
     featured: true,
+    theme: 'neuroinclusion-accessibility',
   },
   {
     id: 'anticipatory-welcome-cpd-june2026',
@@ -28,6 +29,7 @@ export const thinkingItems: ThinkingItem[] = [
     href: 'https://www.youtube.com/watch?v=Eokymm0vEM8',
     image: '/images/thinking/anticipatory-welcome-cpd-june2026.webp',
     featured: true,
+    theme: 'participation-systems',
   },
   {
     id: 'accessibility-workplace-add-on',
@@ -40,6 +42,7 @@ export const thinkingItems: ThinkingItem[] = [
     href: 'https://callingallminds.com/insights/accessibility-is-no-longer-a-workplace-add-on',
     image: '/images/thinking/accessibility-workplace-add-on.webp',
     featured: true,
+    theme: 'technology-work-future',
   },
   {
     id: 'atif-peter-holbrook-gaad2026',
@@ -52,6 +55,7 @@ export const thinkingItems: ThinkingItem[] = [
     href: 'https://www.youtube.com/watch?v=iXxvJ5A8fr4',
     image: '/images/thinking/atif-peter-holbrook-gaad2026.webp',
     featured: true,
+    theme: 'social-enterprise-solidarity',
   },
   {
     id: 'beyond-productivity-neuroinclusion',
@@ -64,8 +68,8 @@ export const thinkingItems: ThinkingItem[] = [
     href: 'https://callingallminds.com/insights/beyond-productivity',
     image: '/images/thinking/beyond-productivity-neuroinclusion.webp',
     featured: true,
+    theme: 'technology-work-future',
   },
-
   {
     id: 'diversity-power-list-2025-26',
     type: 'article',
@@ -76,7 +80,8 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'Atif Choudhury has been named on the Diversity Power List 2025/26, recognising the most influential people driving diversity, equity and inclusion across the UK.',
     href: 'https://diversitypowerlist.com/atif-choudhury/',
     image: '/images/thinking/diversity-power-list.webp',
-    featured: false,
+    featured: true,
+    theme: 'participation-systems',
   },
 
   // ─── 2025 ────────────────────────────────────────────────────────────────────
@@ -90,6 +95,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'We stand at the precipice, where human-centred solutions must rise to meet human-centred needs. The next revolution in equity will be led not by technology alone.',
     href: 'https://callingallminds.com/insights/we-stand-at-the-precipice',
     image: '/images/thinking/we-stand-at-the-precipice.webp',
+    theme: 'technology-work-future',
   },
   {
     id: 'neurodiversity-pride-keynote',
@@ -101,6 +107,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'The annual UK keynote celebrating neurodivergent identity and calling for systemic change in workplaces and society.',
     href: 'https://www.youtube.com/watch?v=UgUEEBEYk78',
     image: '/images/thinking/designing-better-systems.webp',
+    theme: 'neuroinclusion-accessibility',
   },
   {
     id: 'beyond-labels-psychological-safety',
@@ -112,7 +119,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'Moving beyond traditional disability labels to create workplace environments where everyone feels safe to request the support they need.',
     href: 'https://callingallminds.com/insights/beyond-labels-psychological-safety',
     image: '/images/thinking/beyond-labels-psychological-safety.webp',
-    featured: true,
+    theme: 'neuroinclusion-accessibility',
   },
   {
     id: 'authenticity-is-a-privilege',
@@ -124,6 +131,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'My Whole Self Day is an opportunity to celebrate authenticity at work. But not everyone has the liberty to bring their whole selves to work.',
     href: 'https://callingallminds.com/insights/authenticity-is-a-privilege',
     image: '/images/thinking/authenticity-is-a-privilege.webp',
+    theme: 'race-class-belonging',
   },
 
   // ─── 2024 ────────────────────────────────────────────────────────────────────
@@ -137,6 +145,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'A deep conversation on the limits and possibilities of AI in coaching — and why human connection remains irreplaceable.',
     href: 'https://www.youtube.com/watch?v=eWK8ksvj9bo',
     image: '/images/thinking/ai-coaching-vs-human-coaching.webp',
+    theme: 'technology-work-future',
   },
   {
     id: 'disability-charter-webinar-2025',
@@ -148,6 +157,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'A webinar exploring the Disability Charter and what genuine disability inclusion looks like in practice across UK workplaces.',
     href: 'https://www.youtube.com/watch?v=ekgHKrT-Rfk',
     image: '/images/thinking/disability-charter-webinar-2025.webp',
+    theme: 'participation-systems',
   },
   {
     id: 'beyond-label-neurodiversity-asian-experience',
@@ -159,6 +169,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'Exploring the intersection of neurodiversity and the Asian experience — cultural context, stigma, and the path to authentic inclusion.',
     href: 'https://www.youtube.com/watch?v=M0oqTNqGrpA',
     image: '/images/thinking/beyond-label-neurodiversity-asian-experience.webp',
+    theme: 'race-class-belonging',
   },
   {
     id: 'support-beyond-labels-neuro-inclusion',
@@ -170,6 +181,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'A collaboration with Everway exploring what neuro-inclusion looks like beyond diagnostic labels — practical, human-centred, and systemic.',
     href: 'https://www.youtube.com/watch?v=T-bF-dRue7c',
     image: '/images/thinking/support-beyond-labels-neuro-inclusion.webp',
+    theme: 'neuroinclusion-accessibility',
   },
   {
     id: 'race-adhd-justice',
@@ -181,6 +193,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'Exploring the intersection of race, neurodivergence, and systemic injustice — and what organisations must do differently.',
     href: 'https://www.youtube.com/watch?v=Xw6dBmjqDkc',
     image: '/images/thinking/building-inclusive-organisations.webp',
+    theme: 'race-class-belonging',
   },
   {
     id: 'neurodiversity-at-work',
@@ -192,17 +205,19 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'Moving beyond awareness campaigns towards systemic change that creates genuinely inclusive workplaces for neurodivergent people.',
     href: 'https://www.disabilityrightsuk.org/',
     image: '/images/thinking/neurodiversity-at-work.webp',
+    theme: 'neuroinclusion-accessibility',
   },
   {
     id: 'neuroinclusion-podcast',
-    type: 'podcast' as ThinkingItem['type'],
+    type: 'podcast',
     title: 'Neuroinclusion: Across the Pond and Beyond',
     publication: 'Co-hosted with Pasha Marlowe',
     date: '2024-01',
     watchTime: 'Ongoing series',
     excerpt: 'A podcast series exploring neuroinclusion across cultures, systems, and lived experiences.',
-    href: 'https://neuroinclusion.buzzsprout.com/',
+    href: '/podcast',
     image: '/images/thinking/neuroinclusion-podcast.webp',
+    theme: 'neuroinclusion-accessibility',
   },
 
   // ─── 2023 ────────────────────────────────────────────────────────────────────
@@ -216,6 +231,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'A keynote exploring how inclusive design principles can transform organisations and unlock human potential.',
     href: 'https://www.youtube.com/watch?v=PRcwJ3lnTic',
     image: '/images/thinking/designing-better-systems.webp',
+    theme: 'participation-systems',
   },
   {
     id: 'building-inclusive-organisations',
@@ -227,6 +243,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'A wide-ranging conversation on what it really takes to build organisations where everyone can thrive.',
     href: 'https://www.youtube.com/watch?v=Xw6dBmjqDkc',
     image: '/images/thinking/building-inclusive-organisations.webp',
+    theme: 'participation-systems',
   },
   {
     id: 'anticipatory-welcome-article',
@@ -238,6 +255,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'Introducing the concept of the Anticipatory Welcome — designing inclusion before people arrive, not as an afterthought.',
     href: 'https://www.hrmagazine.co.uk/content/comment/an-anticipatory-welcome-the-key-to-thriving-for-black-and-brown-neurodiverse-talent',
     image: '/images/thinking/anticipatory-welcome-article.webp',
+    theme: 'race-class-belonging',
   },
   {
     id: 'pushback-edi',
@@ -249,6 +267,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'Why resistance to equality, diversity and inclusion work is a signal to go deeper, not a reason to retreat.',
     href: 'https://hrzone.com/pushback-against-edi-is-an-opportunity-not-a-barrier/',
     image: '/images/thinking/pushback-edi.webp',
+    theme: 'participation-systems',
   },
   {
     id: 'welsh-parliament-keynote',
@@ -260,6 +279,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'A landmark keynote at the Welsh Parliament on moving beyond diagnostic labels towards genuine inclusion.',
     href: 'https://www.youtube.com/watch?v=zl44TLlR1oE',
     image: '/images/thinking/the-business-case.webp',
+    theme: 'neuroinclusion-accessibility',
   },
 
   // ─── 2022 ────────────────────────────────────────────────────────────────────
@@ -273,6 +293,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'A personal reflection on identity, mental health, and what it means to bring your whole self to work.',
     href: 'https://mhfaengland.org/mhfa-centre/blog/my-whole-self-atif-choudhury/',
     image: '/images/thinking/my-whole-self.webp',
+    theme: 'race-class-belonging',
   },
   {
     id: 'diversity-social-change-superpower',
@@ -284,6 +305,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'How embracing diversity as a strategic asset — not a compliance requirement — unlocks transformative social change.',
     href: 'https://www.pioneerspost.com/videos/20220708/diversity-social-change-superpower-olive-oil-entrepreneur-atif-choudhury',
     image: '/images/thinking/diversity-social-change-superpower.webp',
+    theme: 'social-enterprise-solidarity',
   },
 ]
 

@@ -4,6 +4,13 @@
 
 export type ContentType = 'article' | 'video' | 'talk' | 'interview' | 'podcast'
 
+export type ThinkingTheme =
+  | 'participation-systems'
+  | 'social-enterprise-solidarity'
+  | 'neuroinclusion-accessibility'
+  | 'race-class-belonging'
+  | 'technology-work-future'
+
 export interface ThinkingItem {
   id: string
   type: ContentType
@@ -16,6 +23,7 @@ export interface ThinkingItem {
   href: string
   image?: string
   featured?: boolean
+  theme?: ThinkingTheme
 }
 
 export interface SpeakingTopic {

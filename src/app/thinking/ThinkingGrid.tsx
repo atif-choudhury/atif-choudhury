@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { Clock, ExternalLink, FileText, Video, Mic2, MessageCircle, Radio } from 'lucide-react'
 import clsx from 'clsx'
 import { thinkingItems } from '@/lib/thinking-data'
-import type { ContentType } from '@/types'
+import type { ContentType, ThinkingTheme } from '@/types'
 
 const typeConfig: Record<ContentType, { label: string; badgeClass: string; icon: React.ElementType }> = {
   article:   { label: 'Article',   badgeClass: 'badge-article',   icon: FileText },
@@ -15,20 +15,33 @@ const typeConfig: Record<ContentType, { label: string; badgeClass: string; icon:
   podcast:   { label: 'Podcast',   badgeClass: 'badge-talk',      icon: Radio },
 }
 
-const filterTabs: { label: string; value: ContentType | 'all' }[] = [
+const formatTabs: { label: string; value: ContentType | 'all' }[] = [
   { label: 'All', value: 'all' },
   { label: 'Articles', value: 'article' },
   { label: 'Videos', value: 'video' },
   { label: 'Talks', value: 'talk' },
   { label: 'Interviews', value: 'interview' },
+  { label: 'Podcast', value: 'podcast' },
+]
+
+const themeTabs: { label: string; value: ThinkingTheme | 'all' }[] = [
+  { label: 'All themes', value: 'all' },
+  { label: 'Participation & systems', value: 'participation-systems' },
+  { label: 'Social enterprise & solidarity', value: 'social-enterprise-solidarity' },
+  { label: 'Neuroinclusion & accessibility', value: 'neuroinclusion-accessibility' },
+  { label: 'Race, class & belonging', value: 'race-class-belonging' },
+  { label: 'Technology, work & future', value: 'technology-work-future' },
 ]
 
 export function ThinkingGrid() {
-  const [activeFilter, setActiveFilter] = useState<ContentType | 'all'>('all')
+  const [activeFormat, setActiveFormat] = useState<ContentType | 'all'>('all')
+  const [activeTheme, setActiveTheme] = useState<ThinkingTheme | 'all'>('all')
 
-  const displayed = activeFilter === 'all'
-    ? thinkingItems
-    : thinkingItems.filter((item) => item.type === activeFilter)
+  const displayed = thinkingItems.filter((item) => {
+    const formatMatch = activeFormat === 'all' || item.type === activeFormat
+    const themeMatch = activeTheme === 'all' || item.theme === activeTheme
+    return formatMatch && themeMatch
+  })
 
   return (
     <section className="section-py bg-white" aria-labelledby="thinking-grid-heading">
@@ -37,22 +50,47 @@ export function ThinkingGrid() {
           All published work
         </h2>
 
-        {/* Filter tabs */}
+        {/* Theme filters */}
         <div
           role="tablist"
-          aria-label="Filter content by type"
-          className="flex items-center gap-1 mb-8 overflow-x-auto pb-1 -mx-1 px-1"
+          aria-label="Filter content by theme"
+          className="flex items-center gap-1 mb-4 overflow-x-auto pb-1 -mx-1 px-1"
         >
-          {filterTabs.map(({ label, value }) => (
+          {themeTabs.map(({ label, value }) => (
             <button
               key={value}
               role="tab"
-              aria-selected={activeFilter === value}
-              onClick={() => setActiveFilter(value)}
+              aria-selected={activeTheme === value}
+              onClick={() => setActiveTheme(value)}
               className={clsx(
                 'flex-shrink-0 px-4 py-1.5 rounded-full font-sans font-medium text-body-sm transition-colors duration-150',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2',
-                activeFilter === value
+                activeTheme === value
+                  ? 'bg-navy text-white'
+                  : 'text-text-secondary hover:text-navy hover:bg-cream-dark'
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* Format filters */}
+        <div
+          role="tablist"
+          aria-label="Filter content by format"
+          className="flex items-center gap-1 mb-8 overflow-x-auto pb-1 -mx-1 px-1"
+        >
+          {formatTabs.map(({ label, value }) => (
+            <button
+              key={value}
+              role="tab"
+              aria-selected={activeFormat === value}
+              onClick={() => setActiveFormat(value)}
+              className={clsx(
+                'flex-shrink-0 px-4 py-1.5 rounded-full font-sans font-medium text-body-sm transition-colors duration-150',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2',
+                activeFormat === value
                   ? 'bg-teal text-white'
                   : 'text-text-secondary hover:text-navy hover:bg-cream-dark'
               )}
@@ -162,7 +200,7 @@ export function ThinkingGrid() {
           </ul>
         ) : (
           <p className="font-sans text-body-md text-text-muted text-center py-16">
-            No items found for this filter.
+            No items found for this filter combination.
           </p>
         )}
       </div>
