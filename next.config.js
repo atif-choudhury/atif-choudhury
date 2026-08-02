@@ -9,7 +9,7 @@ const ContentSecurityPolicy = `
   connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://app.posthog.com https://eu.posthog.com https://at.callingallminds.com https://www.googleapis.com https://calendar.google.com https://callingallminds.com;
   frame-src 'self' https://calendar.google.com https://www.google.com;
   media-src 'self' data: blob:;
-  frame-ancestors 'none';
+  frame-ancestors 'self' https://callingallminds.com https://*.callingallminds.com;
   base-uri 'self';
   form-action 'self';
   upgrade-insecure-requests;
@@ -26,7 +26,7 @@ const securityHeaders = [
   },
   {
     key: 'X-Frame-Options',
-    value: 'DENY',
+    value: 'SAMEORIGIN',
   },
   {
     key: 'X-Content-Type-Options',
