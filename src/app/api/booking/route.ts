@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { google } from 'googleapis'
 import { EmailClient } from '@azure/communication-email'
 import { z } from 'zod'
 import { sanitise } from '@/lib/sanitise'
-import { getCalendarAuth } from '@/lib/google-calendar'
+import { createCalendarEvent, addMinutes, SLOT_DURATION_MIN } from '@/lib/google-calendar'
 import { getCode, deleteCode, isExpired, isMaxAttempts } from '@/lib/verification-store'
 
 // Rate limiting
@@ -29,15 +28,13 @@ const bookingSchema = z.object({
   email: z.string().email().max(254),
   organisation: z.string().max(200).optional(),
   enquiryType: z.enum(['speaking', 'advisory', 'media', 'partnership', 'other']),
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), // YYYY-MM-DD
-  time: z.string().regex(/^\d{2}:\d{2}$/),        // HH:MM
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  time: z.string().regex(/^\d{2}:\d{2}$/),
   message: z.string().min(10).max(2000),
   verifyCode: z.string().length(6),
   bookingToken: z.string().min(32).max(128),
-  website: z.string().max(0).optional(),           // Honeypot
+  website: z.string().max(0).optional(), // Honeypot
 })
-
-
 
 const enquiryLabels: Record<string, string> = {
   speaking: 'Speaking / Event',
@@ -45,6 +42,12 @@ const enquiryLabels: Record<string, string> = {
   media: 'Media Enquiry',
   partnership: 'Partnership',
   other: 'General Enquiry',
+}
+
+function formatDate(dateStr: string): string {
+  return new Date(dateStr + 'T00:00:00').toLocaleDateString('en-GB', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+  })
 }
 
 export async function POST(request: NextRequest) {
@@ -72,7 +75,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true })
   }
 
-  // ── Verify the email code ──────────────────────────────────────────────────
+  // ── Verify the email code ──
   const entry = getCode(data.bookingToken)
   if (!entry) {
     return NextResponse.json({ error: 'Verification code expired. Please request a new one.' }, { status: 400 })
@@ -97,85 +100,47 @@ export async function POST(request: NextRequest) {
   const organisation = data.organisation ? sanitise(data.organisation) : ''
   const message = sanitise(data.message)
   const enquiryLabel = enquiryLabels[data.enquiryType] || data.enquiryType
+  const formattedDate = formatDate(data.date)
+  const endTime = addMinutes(data.time, SLOT_DURATION_MIN)
+  const formattedTime = `${data.time} – ${endTime} (London)`
 
-  // Build event datetime strings in London timezone with explicit UTC offset
-  const [hour, minute] = data.time.split(':').map(Number)
-  const endMinute = minute + 15
-  const endHour = hour + Math.floor(endMinute / 60)
-  const endMin = endMinute % 60
-
-  // Calculate London's UTC offset for this specific date (BST=+01:00, GMT=+00:00)
-  const testDate = new Date(`${data.date}T12:00:00Z`)
-  const formatter = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/London',
-    hour: '2-digit', hour12: false,
-  })
-  const londonHour = parseInt(formatter.format(testDate))
-  const offsetHours = londonHour - 12 // +1 for BST, 0 for GMT
-  const offsetStr = offsetHours >= 0
-    ? `+${String(offsetHours).padStart(2, '0')}:00`
-    : `-${String(Math.abs(offsetHours)).padStart(2, '0')}:00`
-
-  // RFC 3339 with explicit offset — Google Calendar will interpret correctly
-  const startDateTimeStr = `${data.date}T${data.time}:00${offsetStr}`
-  const endDateTimeStr = `${data.date}T${String(endHour).padStart(2, '0')}:${String(endMin).padStart(2, '0')}:00${offsetStr}`
-
-  const formattedDate = new Date(`${data.date}T12:00:00`).toLocaleDateString('en-GB', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
-  })
-  const formattedTime = `${data.time} – ${String(endHour).padStart(2, '0')}:${String(endMin).padStart(2, '0')} (London)`
-
-  // ============================================================
-  // 1. Create Google Calendar event
-  // ============================================================
+  // ══════════════════════════════════════════════════════════════
+  // 1. Create Google Calendar event (with Meet link + invite)
+  // ══════════════════════════════════════════════════════════════
+  const calendarId = process.env.GOOGLE_CALENDAR_ID || 'primary'
   let meetLink = ''
-  try {
-    const auth = getCalendarAuth()
-    const calendar = google.calendar({ version: 'v3', auth })
 
-    const eventResponse = await calendar.events.insert({
-      calendarId: process.env.GOOGLE_CALENDAR_ID || 'primary',
-      conferenceDataVersion: 1, // Required to create Google Meet link
-      requestBody: {
-        summary: `Booking: ${name}${organisation ? ` — ${organisation}` : ''} (${enquiryLabel})`,
-        description: `Enquiry type: ${enquiryLabel}\nOrganisation: ${organisation || 'Not provided'}\nGuest email: ${email}\n\nMessage:\n${message}\n\nBooked via atifchoudhury.com`,
-        start: {
-          dateTime: startDateTimeStr,
-          timeZone: 'Europe/London',
-        },
-        end: {
-          dateTime: endDateTimeStr,
-          timeZone: 'Europe/London',
-        },
-        conferenceData: {
-          createRequest: {
-            requestId: `booking-${Date.now()}-${Math.random().toString(36).substring(2, 8)}`,
-            conferenceSolutionKey: { type: 'hangoutsMeet' },
-          },
-        },
-        reminders: {
-          useDefault: false,
-          overrides: [
-            { method: 'email', minutes: 24 * 60 }, // 24 hours before
-            { method: 'popup', minutes: 30 },       // 30 minutes before
-          ],
-        },
-      },
-    })
-    meetLink = eventResponse.data?.conferenceData?.entryPoints?.find(
-      (ep) => ep.entryPointType === 'video'
-    )?.uri || eventResponse.data?.hangoutLink || ''
-  } catch (calendarError) {
-    console.error('Google Calendar event creation failed:', calendarError)
-    // Don't fail the whole request — still send the email notification
+  const calResult = await createCalendarEvent({
+    calendarId,
+    attendeeEmail: email,
+    attendeeName: name,
+    organisation,
+    enquiryType: enquiryLabel,
+    date: data.date,
+    time: data.time,
+    message,
+  })
+
+  if (calResult.success) {
+    meetLink = calResult.meetLink || ''
+    console.log(`[Booking] Calendar event created: ${calResult.eventId}, meet: ${meetLink}`)
+  } else {
+    console.error(`[Booking] Calendar event failed: ${calResult.error}`)
   }
 
-  // ============================================================
+  // ══════════════════════════════════════════════════════════════
   // 2. Send confirmation emails via Azure Communication Services
-  // ============================================================
+  // ══════════════════════════════════════════════════════════════
   const connectionString = process.env.AZURE_COMMUNICATION_CONNECTION_STRING
   if (connectionString) {
     const emailClient = new EmailClient(connectionString)
+
+    const meetSection = meetLink
+      ? `<div style="background:#E8F5F5;border:1px solid #B2DFDB;border-radius:8px;padding:16px;margin:16px 0;">
+          <p style="margin:0 0 8px;font-weight:600;color:#005F5F;">Join via Google Meet</p>
+          <a href="${meetLink}" style="color:#005F5F;text-decoration:underline;word-break:break-all;">${meetLink}</a>
+         </div>`
+      : ''
 
     const confirmationHtml = `
 <!DOCTYPE html>
@@ -192,12 +157,13 @@ export async function POST(request: NextRequest) {
     <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
       <tr><td style="padding: 8px 0; font-weight: 600; width: 120px;">Date</td><td>${formattedDate}</td></tr>
       <tr><td style="padding: 8px 0; font-weight: 600;">Time</td><td>${formattedTime}</td></tr>
+      <tr><td style="padding: 8px 0; font-weight: 600;">Duration</td><td>${SLOT_DURATION_MIN} minutes</td></tr>
       <tr><td style="padding: 8px 0; font-weight: 600;">Type</td><td>${enquiryLabel}</td></tr>
       ${organisation ? `<tr><td style="padding: 8px 0; font-weight: 600;">Organisation</td><td>${organisation}</td></tr>` : ''}
     </table>
-    ${meetLink ? `<p style="margin: 0 0 12px;"><strong>Join via Google Meet:</strong> <a href="${meetLink}" style="color: #005F5F; text-decoration: underline;">${meetLink}</a></p>` : ''}
-    <p style="margin: 0 0 8px;">The event has been added to Atif&apos;s calendar.</p>
+    ${meetSection}
     ${message ? `<hr style="border: none; border-top: 1px solid #D4CFC8; margin: 16px 0;"><p style="margin: 0 0 4px; font-weight: 600;">Your message:</p><p style="margin: 0 0 16px; white-space: pre-wrap; line-height: 1.6; color: #5A6A85;">${message}</p>` : ''}
+    <p style="margin: 0 0 8px;">A Google Calendar invite has been sent to your email with the meeting details.</p>
     <p style="margin: 0 0 16px;">If you need to reschedule or have any questions, please email <a href="mailto:atif@callingallminds.com" style="color: #005F5F; text-decoration: underline;">atif@callingallminds.com</a>.</p>
     <p style="margin: 0;">Looking forward to speaking with you.</p>
   </div>
@@ -223,6 +189,7 @@ export async function POST(request: NextRequest) {
       <tr><td style="padding: 8px 0; font-weight: 600;">Time</td><td>${formattedTime}</td></tr>
       <tr><td style="padding: 8px 0; font-weight: 600;">Type</td><td>${enquiryLabel}</td></tr>
     </table>
+    ${meetLink ? `<div style="background:#E8F5F5;border:1px solid #B2DFDB;border-radius:8px;padding:16px;margin:16px 0;"><p style="margin:0 0 8px;font-weight:600;color:#005F5F;">Meeting Link</p><a href="${meetLink}" style="color:#005F5F;word-break:break-all;">${meetLink}</a></div>` : ''}
     <hr style="border: none; border-top: 1px solid #D4CFC8; margin: 16px 0;">
     <h2 style="font-size: 16px; margin: 0 0 8px;">Message</h2>
     <p style="margin: 0; white-space: pre-wrap; line-height: 1.6;">${message}</p>
@@ -232,32 +199,32 @@ export async function POST(request: NextRequest) {
 
     try {
       // Confirmation to the visitor
-      await emailClient.beginSend({
-        senderAddress: process.env.EMAIL_FROM || 'noreply@atifchoudhury.com',
+      const confirmPoller = await emailClient.beginSend({
+        senderAddress: process.env.EMAIL_FROM || 'DoNotReply@atifchoudhury.com',
         recipients: { to: [{ address: email, displayName: name }] },
         content: {
           subject: `Booking confirmed — ${formattedDate} at ${data.time}`,
           html: confirmationHtml,
-          plainText: `Your booking with Atif Choudhury is confirmed.\n\nDate: ${formattedDate}\nTime: ${formattedTime}\nType: ${enquiryLabel}\n\nA Google Calendar invite has been sent separately.\n\nFor any changes: atif@callingallminds.com`,
+          plainText: `Booking confirmed. Date: ${formattedDate}. Time: ${formattedTime}. ${meetLink ? `Join: ${meetLink}` : ''}`,
         },
       })
+      await confirmPoller.pollUntilDone()
 
       // Notification to Atif
-      await emailClient.beginSend({
-        senderAddress: process.env.EMAIL_FROM || 'noreply@atifchoudhury.com',
-        recipients: { to: [{ address: process.env.EMAIL_TO || 'atif@callingallminds.com', displayName: 'Atif Choudhury' }] },
+      const notifyPoller = await emailClient.beginSend({
+        senderAddress: process.env.EMAIL_FROM || 'DoNotReply@atifchoudhury.com',
+        recipients: { to: [{ address: process.env.EMAIL_TO || 'atif@callingallminds.com' }] },
         content: {
-          subject: `New booking: ${name} — ${formattedDate} at ${data.time}`,
+          subject: `New booking: ${name} — ${enquiryLabel} — ${formattedDate}`,
           html: notificationHtml,
-          plainText: `New booking via atifchoudhury.com\n\nName: ${name}\nEmail: ${email}\nOrganisation: ${organisation || 'Not provided'}\nDate: ${formattedDate}\nTime: ${formattedTime}\nType: ${enquiryLabel}\n\nMessage:\n${message}`,
+          plainText: `New booking from ${name} (${email}). ${formattedDate} at ${data.time}. Type: ${enquiryLabel}. Message: ${message}`,
         },
-        replyTo: [{ address: email, displayName: name }],
       })
+      await notifyPoller.pollUntilDone()
     } catch (emailError) {
       console.error('Email send error:', emailError)
-      // Don't fail — calendar event was already created
     }
   }
 
-  return NextResponse.json({ success: true })
+  return NextResponse.json({ success: true, meetLink })
 }
