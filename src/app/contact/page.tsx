@@ -21,12 +21,12 @@ function XIcon({ size = 17 }: { size?: number }) {
 }
 
 export const metadata: Metadata = {
-  title: 'Book a Conversation — Contact Atif',
+  title: 'Arrange a Call: Contact Atif',
   description:
     'Arrange a call with Atif Choudhury for speaking engagements, advisory support, media enquiries, or partnerships. Available globally for keynotes, workshops, and strategic conversations.',
   alternates: { canonical: 'https://atifchoudhury.com/contact' },
   openGraph: {
-    title: 'Book a Conversation — Atif Choudhury',
+    title: 'Arrange a Call: Atif Choudhury',
     description: 'Get in touch for speaking, advisory, media, or partnership enquiries.',
     url: 'https://atifchoudhury.com/contact',
   },
@@ -86,7 +86,7 @@ export default function ContactPage() {
       <section className="section-py bg-cream">
         <div className="container-content">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
-            {/* Form — takes 2 columns */}
+            {/* Form, takes 2 columns */}
             <div className="lg:col-span-2">
               <ContactForm />
             </div>

@@ -86,7 +86,7 @@ export function Navigation() {
         <Link
           href="/"
           className="flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 rounded"
-          aria-label="Atif Choudhury — home"
+          aria-label="Atif Choudhury, home"
         >
           <Image
             src="/images/atif-logo.webp"
@@ -145,7 +145,7 @@ export function Navigation() {
           id="mobile-menu"
           ref={mobileMenuRef}
           className="md:hidden bg-cream border-t border-border-subtle"
-          role="dialog"
+          role="dialogue"
           aria-modal="true"
           aria-label="Navigation menu"
         >

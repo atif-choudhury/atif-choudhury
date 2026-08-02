@@ -19,14 +19,14 @@ const cookieTable = [
   {
     name: '_ga, _ga_*',
     category: 'Analytics',
-    purpose: 'Google Analytics 4 — measures site usage (pages visited, session duration, referral source). IP addresses are anonymised.',
+    purpose: 'Google Analytics 4, measures site usage (pages visited, session duration, referral source). IP addresses are anonymised.',
     duration: '2 years',
     provider: 'Google',
   },
   {
     name: 'ph_*',
     category: 'Analytics',
-    purpose: 'PostHog — product analytics to understand how visitors interact with the site. No personal data is sold.',
+    purpose: 'PostHog, product analytics to understand how visitors interact with the site. No personal data is sold.',
     duration: 'Session / 1 year',
     provider: 'PostHog',
   },
@@ -80,7 +80,7 @@ export default function CookiePolicyPage() {
                   Analytics cookies
                 </dt>
                 <dd className="font-sans text-body-md text-text-secondary">
-                  These help us understand how visitors use the site — which pages are visited,
+                  These help us understand how visitors use the site, which pages are visited,
                   how long people stay, and where they come from. All data is aggregated and
                   anonymised. We use Google Analytics 4 and PostHog. These cookies are only
                   set after you give your consent.
@@ -130,7 +130,7 @@ export default function CookiePolicyPage() {
             </h2>
             <p className="font-sans text-body-md text-text-secondary mb-4">
               You can change your cookie preferences at any time using the button below. You
-              can also control cookies through your browser settings — most browsers allow you
+              can also control cookies through your browser settings, most browsers allow you
               to block or delete cookies. Note that blocking essential cookies may affect how
               the site works.
             </p>

@@ -88,7 +88,7 @@ export function Footer() {
             <Link
               href="/"
               className="font-sans font-bold text-white tracking-wide text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-navy rounded"
-              aria-label="Atif Choudhury — home"
+              aria-label="Atif Choudhury, home"
             >
               ATIF CHOUDHURY
             </Link>

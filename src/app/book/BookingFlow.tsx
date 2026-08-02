@@ -268,7 +268,7 @@ export function BookingFlow() {
             </button>
           </div>
 
-          {/* Calendar grid — correct ARIA: grid > rowgroup > row > gridcell */}
+          {/* Calendar grid, correct ARIA: grid > rowgroup > row > gridcell */}
           <div role="grid" aria-label={`Calendar for ${format(currentMonth, 'MMMM yyyy')}`}>
             <div role="rowgroup">
               <div role="row" className="grid grid-cols-7 mb-0.5">
@@ -303,7 +303,7 @@ export function BookingFlow() {
                           <button
                             onClick={() => handleDateClick(day)}
                             disabled={isDisabled}
-                            aria-label={`${format(day, 'EEEE d MMMM yyyy')}${fullyBooked ? ' — fully booked' : ''}`}
+                            aria-label={`${format(day, 'EEEE d MMMM yyyy')}${fullyBooked ? ', fully booked' : ''}`}
                             aria-pressed={isSelected}
                             className={clsx(
                               'w-full h-8 rounded-md text-center font-sans text-sm transition-colors duration-150 flex items-center justify-center',
@@ -339,7 +339,7 @@ export function BookingFlow() {
           </button>
           <h2 className="font-serif font-bold text-display-sm text-navy mb-1">Choose a time</h2>
           <p className="font-sans text-body-sm text-text-secondary mb-4">
-            <span className="font-semibold text-navy">{format(selectedDate, 'EEEE, d MMMM yyyy')}</span> — London (BST)
+            <span className="font-semibold text-navy">{format(selectedDate, 'EEEE, d MMMM yyyy')}</span>, London (BST)
           </p>
 
           {loadingSlots && (
@@ -402,7 +402,7 @@ export function BookingFlow() {
             </div>
             <div className="flex items-center gap-2 font-sans text-body-sm text-navy">
               <Clock size={13} className="text-teal flex-shrink-0" />
-              <span>{selectedSlot} — {selectedSlot ? (() => {
+              <span>{selectedSlot}, {selectedSlot ? (() => {
                 const [h, m] = selectedSlot.split(':').map(Number)
                 const end = new Date(0, 0, 0, h, m + 15)
                 return `${String(end.getHours()).padStart(2,'0')}:${String(end.getMinutes()).padStart(2,'0')}`
@@ -440,7 +440,7 @@ export function BookingFlow() {
                 <Building2 size={12} className="inline mr-1.5 text-teal" aria-hidden="true" />
                 Organisation <span className="font-normal text-text-muted">(optional)</span>
               </label>
-              <input id="organisation" type="text" autoComplete="organization" value={details.organisation}
+              <input id="organisation" type="text" autoComplete="organisation" value={details.organisation}
                 onChange={e => setDetails(d => ({ ...d, organisation: e.target.value }))}
                 className="input-field" placeholder="Your organisation or company" />
             </div>
@@ -566,7 +566,7 @@ export function BookingFlow() {
             </div>
             <div className="flex items-center gap-3 font-sans text-body-sm">
               <Clock size={14} className="text-teal flex-shrink-0" />
-              <span className="text-navy">{confirmData.time} — {(() => {
+              <span className="text-navy">{confirmData.time}, {(() => {
                 const [h, m] = confirmData.time.split(':').map(Number)
                 const end = new Date(0, 0, 0, h, m + 15)
                 return `${String(end.getHours()).padStart(2,'0')}:${String(end.getMinutes()).padStart(2,'0')}`

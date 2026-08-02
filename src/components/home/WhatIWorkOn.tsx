@@ -25,7 +25,7 @@ const stories = [
     title: 'Inclusion made infrastructure',
     subtitle: 'Calling All Minds & AXS',
     description:
-      'I now lead Calling All Minds, building practical tools — AXS Passport, AXS Toolbar and AXS Audit — that help organisations move from reacting to expecting difference.',
+      'I now lead Calling All Minds, building practical tools (AXS Passport, AXS Toolbar and AXS Audit) that help organisations move from reacting to expecting difference.',
     href: '/calling-all-minds',
     external: false,
   },
@@ -44,10 +44,10 @@ export function WhatIWorkOn() {
             id="lifes-work-heading"
             className="font-serif text-display-lg text-navy text-balance mb-4"
           >
-            Who is prevented from participating — and how do we change the conditions around them?
+            Who is prevented from participating, and how do we change the conditions around them?
           </h2>
           <p className="font-sans text-body-lg text-text-secondary max-w-prose-wide">
-            That question has shaped everything I have built. From Palestinian fair trade to disability justice to workplace accessibility — the thread is always the same: turn values into structures people can actually use.
+            That question has shaped everything I have built. From Palestinian fair trade to disability justice to workplace accessibility, the thread is always the same: turn values into structures people can actually use.
           </p>
         </div>
 

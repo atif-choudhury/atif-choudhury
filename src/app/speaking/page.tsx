@@ -24,7 +24,7 @@ const speakingTopics = [
     icon: Layers,
     title: 'Good intentions are not infrastructure',
     description:
-      'Most organisations have values. Few have built the systems to practise them. I challenge leaders to close the gap between what they say and what people actually experience — across inclusion, accessibility, culture and public services.',
+      'Most organisations have values. Few have built the systems to practise them. I challenge leaders to close the gap between what they say and what people actually experience, across inclusion, accessibility, culture and public services.',
     outcomes: [
       'Understand why intention without infrastructure fails',
       'Identify where your systems contradict your values',
@@ -38,7 +38,7 @@ const speakingTopics = [
     icon: Users,
     title: 'The Anticipatory Welcome',
     description:
-      'My original framework for designing inclusion before people arrive — not retrofitting it as an afterthought. This talk challenges organisations to stop asking people to disclose, justify and fight their way in, and start building systems that expect difference from the outset.',
+      'My original framework for designing inclusion before people arrive, not retrofitting it as an afterthought. This talk challenges organisations to stop asking people to disclose, justify and fight their way in, and start building systems that expect difference from the outset.',
     outcomes: [
       'Understand the difference between reactive and anticipatory inclusion',
       'Apply the Anticipatory Welcome to workplace design and culture',
@@ -52,7 +52,7 @@ const speakingTopics = [
     icon: Globe,
     title: 'Who gets to participate?',
     description:
-      'Employment, poverty, technology, education and civil society all share the same design flaw: they were built for a narrow idea of who counts. I explore what participation really means — and what it takes to redesign systems so more people can be inside them.',
+      'Employment, poverty, technology, education and civil society all share the same design flaw: they were built for a narrow idea of who counts. I explore what participation really means, and what it takes to redesign systems so more people can be inside them.',
     outcomes: [
       'Reframe inclusion as a participation and power question',
       'Connect workforce exclusion to poverty, technology and policy',
@@ -66,7 +66,7 @@ const speakingTopics = [
     icon: Leaf,
     title: 'Solidarity made practical',
     description:
-      'From co-founding Zaytoun — the world\'s first Fairtrade Palestinian olive oil enterprise — to building disabled-led social enterprises, I show how values can become commerce, livelihoods and lasting infrastructure without losing their meaning.',
+      'From co-founding Zaytoun, the world\'s first Fairtrade Palestinian olive oil enterprise, to building disabled-led social enterprises, I show how values can become commerce, livelihoods and lasting infrastructure without losing their meaning.',
     outcomes: [
       'Understand how solidarity translates into sustainable enterprise',
       'Learn from 20+ years of values-led business building',
@@ -80,7 +80,7 @@ const speakingTopics = [
     icon: Heart,
     title: 'Beyond labels: race, class, disability and belonging',
     description:
-      'Intersectionality is not a buzzword — it is the reality of most people\'s lives. As a British Bangladeshi, neurodivergent, care-experienced social entrepreneur, I explore what it means to lead from the edges and why single-axis approaches to inclusion always fall short.',
+      'Intersectionality is not a buzzword, it is the reality of most people\'s lives. As a British Bangladeshi, neurodivergent, care-experienced social entrepreneur, I explore what it means to lead from the edges and why single-axis approaches to inclusion always fall short.',
     outcomes: [
       'Understand intersectionality beyond theory',
       'Challenge single-axis D&I approaches',
@@ -94,7 +94,7 @@ const speakingTopics = [
     icon: TrendingUp,
     title: 'The economics of inclusion',
     description:
-      'Workforce participation, retention, burnout, productivity and national policy are all connected. I make the economic case for inclusion — not as a moral argument dressed in numbers, but as a genuine analysis of what exclusion costs and what participation creates.',
+      'Workforce participation, retention, burnout, productivity and national policy are all connected. I make the economic case for inclusion, not as a moral argument dressed in numbers, but as a genuine analysis of what exclusion costs and what participation creates.',
     outcomes: [
       'Quantify the cost of exclusion in your organisation',
       'Connect neuroinclusion to retention, productivity and innovation',
@@ -117,7 +117,7 @@ const testimonials = [
   {
     id: 'cat',
     quote:
-      "Atif's keynote was the most impactful session we've had in years. He challenged us to think differently about inclusion — not as a programme, but as a way of being. The room was genuinely moved.",
+      "Atif's keynote was the most impactful session we've had in years. He challenged us to think differently about inclusion, not as a programme, but as a way of being. The room was genuinely moved.",
     author: 'Cat Lomelino',
     role: 'Head of Diversity & Inclusion',
     org: 'Royal Navy',
@@ -168,7 +168,7 @@ export default function SpeakingPage() {
                 <span className="text-white/60" aria-hidden="true">.</span>
               </h1>
               <p className="font-sans text-body-lg text-white/75 mb-8 max-w-prose-wide">
-                I speak to audiences around the world about systems change, social enterprise, neuroinclusion, disability justice, race, solidarity and the future of work. My talks are grounded in three decades of building things — not just describing problems.
+                I speak to audiences around the world about systems change, social enterprise, neuroinclusion, disability justice, race, solidarity and the future of work. My talks are grounded in three decades of building things, not just describing problems.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link href="/book" className="btn-primary">

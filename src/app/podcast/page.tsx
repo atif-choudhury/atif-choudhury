@@ -27,14 +27,14 @@ const episodes = [
   {
     number: 5,
     title: 'Drop the Disorder and Depathologise Mental Health',
-    description: 'Challenging the medicalisation of neurodivergence and mental health — what changes when we stop treating difference as disease.',
+    description: 'Challenging the medicalisation of neurodivergence and mental health, and what changes when we stop treating difference as disease.',
     duration: '45 min',
     youtubeUrl: 'https://www.youtube.com/watch?v=zyr1BF5mR2Y',
     date: 'June 2026',
   },
   {
     number: 4,
-    title: 'ADHD, Autism, and RSD — A Cultural Lens',
+    title: 'ADHD, Autism, and RSD: A Cultural Lens',
     description: 'How culture shapes the experience of ADHD, autism and rejection sensitivity. A conversation across British and American perspectives.',
     duration: '39 min',
     youtubeUrl: 'https://www.youtube.com/watch?v=D5YTz_accfI',
@@ -58,7 +58,7 @@ const episodes = [
   },
   {
     number: 1,
-    title: 'Neuroinclusion: Across the Pond and Beyond — First Episode',
+    title: 'Neuroinclusion: Across the Pond and Beyond, First Episode',
     description: 'The inaugural episode. Atif and Pasha introduce the podcast, share their stories, and set out what neuroinclusion means across cultures and continents.',
     duration: '41 min',
     youtubeUrl: 'https://www.youtube.com/watch?v=XODzDTEcgLI',
@@ -117,7 +117,7 @@ export default function PodcastPage() {
               <div className="relative w-64 h-64 lg:w-80 lg:h-80 rounded-2xl overflow-hidden shadow-2xl">
                 <Image
                   src="/images/podcast-cover.webp"
-                  alt="Neuroinclusion: Conversations from Across the Pond and Beyond — podcast cover art showing hosts Pasha and Atif"
+                  alt="Neuroinclusion: Conversations from Across the Pond and Beyond, podcast cover art showing hosts Pasha and Atif"
                   fill
                   priority
                   sizes="(max-width: 1024px) 256px, 320px"

@@ -102,7 +102,7 @@ export function BookingWidget() {
         </button>
       </div>
 
-      {/* Calendar grid — correct ARIA: grid > rowgroup > row > gridcell */}
+      {/* Calendar grid, correct ARIA: grid > rowgroup > row > gridcell */}
       <div
         role="grid"
         aria-label={`Calendar for ${format(currentMonth, 'MMMM yyyy')}`}
@@ -124,7 +124,7 @@ export function BookingWidget() {
           </div>
         </div>
 
-        {/* Day cells — grouped into weeks (rows of 7) */}
+        {/* Day cells, grouped into weeks (rows of 7) */}
         <div role="rowgroup">
           {(() => {
             // Build flat list: padding cells + day cells
@@ -176,7 +176,7 @@ export function BookingWidget() {
       {selectedDate && (
         <div className="border-t border-border-subtle pt-4">
           <p className="font-sans font-semibold text-body-sm text-navy mb-3">
-            {format(selectedDate, 'EEEE, d MMMM')} — London (BST)
+            {format(selectedDate, 'EEEE, d MMMM')}, London (BST)
           </p>
 
           {loadingSlots && (

@@ -33,7 +33,7 @@ export function HeroSection() {
             </h1>
 
             <p className="font-sans text-body-lg text-text-secondary mb-8 max-w-prose-wide">
-              Across work, technology, social enterprise and public life — turning solidarity into enterprise, inclusion into infrastructure and values into practical change.
+              Across work, technology, social enterprise and public life, turning solidarity into enterprise, inclusion into infrastructure and values into practical change.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mb-6">
@@ -53,7 +53,7 @@ export function HeroSection() {
             <div className="relative w-72 h-80 sm:w-96 sm:h-[440px] lg:w-[440px] lg:h-[520px]">
               <Image
                 src="/images/atif-choudhury-hero.webp"
-                alt="Atif Choudhury — social entrepreneur, systems thinker, speaker and adviser"
+                alt="Atif Choudhury, social entrepreneur, systems thinker, speaker and adviser"
                 fill
                 priority
                 sizes="(max-width: 640px) 288px, (max-width: 1024px) 384px, 440px"

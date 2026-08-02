@@ -32,12 +32,12 @@ export default function ThinkingPage() {
           </h1>
           <p className="font-sans text-body-lg text-white/75 max-w-prose-wide">
             Writing, speaking, and conversations on inclusion, neurodiversity, accessibility,
-            and systems change — from keynote stages to peer-reviewed publications.
+            and systems change, from keynote stages to peer-reviewed publications.
           </p>
         </div>
       </section>
 
-      {/* Filterable grid — client component */}
+      {/* Filterable grid, client component */}
       <ThinkingGrid />
 
       {/* Press kit */}

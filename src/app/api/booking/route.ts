@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
     entry.attempts++
     return NextResponse.json({ error: 'Invalid verification code' }, { status: 400 })
   }
-  // Code is valid — consume it
+  // Code is valid, consume it
   deleteCode(data.bookingToken)
 
   const name = sanitise(data.name)
@@ -177,7 +177,7 @@ export async function POST(request: NextRequest) {
 <head><meta charset="UTF-8"><title>New booking</title></head>
 <body style="font-family: Inter, system-ui, sans-serif; color: #1B2A4A; max-width: 600px; margin: 0 auto; padding: 24px;">
   <div style="background: #005F5F; color: white; padding: 20px 24px; border-radius: 8px 8px 0 0;">
-    <h1 style="margin: 0; font-size: 20px; font-weight: 700;">New booking — ${enquiryLabel}</h1>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700;">New booking, ${enquiryLabel}</h1>
     <p style="margin: 4px 0 0; font-size: 14px;"><a href="https://atifchoudhury.com" style="color: #FFFFFF !important; text-decoration: none !important;">via atifchoudhury.com</a></p>
   </div>
   <div style="background: #F8F5F0; padding: 24px; border: 1px solid #D4CFC8; border-top: none; border-radius: 0 0 8px 8px;">
@@ -203,7 +203,7 @@ export async function POST(request: NextRequest) {
         senderAddress: process.env.EMAIL_FROM || 'DoNotReply@atifchoudhury.com',
         recipients: { to: [{ address: email, displayName: name }] },
         content: {
-          subject: `Booking confirmed — ${formattedDate} at ${data.time}`,
+          subject: `Booking confirmed, ${formattedDate} at ${data.time}`,
           html: confirmationHtml,
           plainText: `Booking confirmed. Date: ${formattedDate}. Time: ${formattedTime}. ${meetLink ? `Join: ${meetLink}` : ''}`,
         },
@@ -215,7 +215,7 @@ export async function POST(request: NextRequest) {
         senderAddress: process.env.EMAIL_FROM || 'DoNotReply@atifchoudhury.com',
         recipients: { to: [{ address: process.env.EMAIL_TO || 'atif@callingallminds.com' }] },
         content: {
-          subject: `New booking: ${name} — ${enquiryLabel} — ${formattedDate}`,
+          subject: `New booking: ${name}, ${enquiryLabel}, ${formattedDate}`,
           html: notificationHtml,
           plainText: `New booking from ${name} (${email}). ${formattedDate} at ${data.time}. Type: ${enquiryLabel}. Message: ${message}`,
         },

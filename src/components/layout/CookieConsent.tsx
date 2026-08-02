@@ -52,7 +52,7 @@ export function CookieConsent() {
     }
   }, [])
 
-  // Focus management — move focus into banner when it appears
+  // Focus management, move focus into banner when it appears
   useEffect(() => {
     if (visible) {
       setTimeout(() => firstFocusRef.current?.focus(), 100)
@@ -99,7 +99,7 @@ export function CookieConsent() {
       {/* Banner */}
       <div
         ref={bannerRef}
-        role="dialog"
+        role="dialogue"
         aria-modal="true"
         aria-labelledby="cookie-title"
         aria-describedby="cookie-desc"
@@ -135,7 +135,7 @@ export function CookieConsent() {
           {/* Granular controls */}
           {showDetails && (
             <div className="mb-4 space-y-3 border border-border-subtle rounded-lg p-4 bg-cream">
-              {/* Essential — always on */}
+              {/* Essential, always on */}
               <CookieToggle
                 id="cookie-essential"
                 label="Essential cookies"

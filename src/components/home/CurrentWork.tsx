@@ -33,7 +33,7 @@ export function CurrentWork() {
         <p className="section-label mb-6">Current work</p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          {/* Left — CAM brand block */}
+          {/* Left, CAM brand block */}
           <div>
             {/* CAM Logo */}
             <div className="mb-5">
@@ -76,7 +76,7 @@ export function CurrentWork() {
             </Link>
           </div>
 
-          {/* Right — AXS product cards */}
+          {/* Right, AXS product cards */}
           <div>
             <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4" role="list">
               {axsProducts.map(({ icon: Icon, title, description, href }) => (

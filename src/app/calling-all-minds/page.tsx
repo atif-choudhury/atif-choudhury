@@ -20,7 +20,7 @@ const axsProducts = [
     title: 'AXS Passport',
     tagline: 'Barrier-first workplace infrastructure',
     description:
-      'A barrier-first approach to workplace adjustments. AXS Passport captures what people need and removes barriers before they become problems — without requiring repeated disclosure or justification.',
+      'A barrier-first approach to workplace adjustments. AXS Passport captures what people need and removes barriers before they become problems, without requiring repeated disclosure or justification.',
     href: 'https://axspassport.com',
     cta: 'Learn about AXS Passport',
   },
@@ -29,7 +29,7 @@ const axsProducts = [
     title: 'AXS Toolbar',
     tagline: 'Accessibility across reading, language, focus and comprehension',
     description:
-      'An accessibility layer that can be added to any website, giving users control over how they experience digital content — across reading, language, focus, comprehension and navigation.',
+      'An accessibility layer that can be added to any website, giving users control over how they experience digital content, across reading, language, focus, comprehension and navigation.',
     href: 'https://callingallminds.com/axs-toolbar',
     cta: 'Explore AXS Toolbar',
   },
@@ -38,7 +38,7 @@ const axsProducts = [
     title: 'AXS Audit',
     tagline: 'Identifying and repairing barriers at source',
     description:
-      'Identifies and repairs accessibility barriers at source — with AI-powered remediation, reporting and accountability. Goes beyond WCAG compliance to address real barriers for real people.',
+      'Identifies and repairs accessibility barriers at source, with AI-powered remediation, reporting and accountability. Goes beyond WCAG compliance to address real barriers for real people.',
     href: 'https://callingallminds.com/axs-audit',
     cta: 'Explore AXS Audit',
   },
@@ -58,7 +58,7 @@ const camServices = [
   {
     icon: Headphones,
     title: 'Accessibility technology',
-    description: 'The AXS suite of products — Passport, Toolbar, and Audit — making accessibility practical, scalable, and intelligent.',
+    description: 'The AXS suite of products (Passport, Toolbar and Audit), making accessibility practical, scalable and intelligent.',
   },
 ]
 
@@ -136,7 +136,7 @@ export default function CallingAllMindsPage() {
                 </p>
                 <p className="font-sans text-body-lg text-text-secondary">
                   Our work combines specialist training and 1-2-1 support with a suite of
-                  accessibility technology products — the AXS platform — that makes inclusion
+                  accessibility technology products (the AXS platform) that makes inclusion
                   practical, scalable, and intelligent.
                 </p>
               </div>
@@ -199,7 +199,7 @@ export default function CallingAllMindsPage() {
             The AXS platform
           </h2>
           <p className="font-sans text-body-lg text-text-secondary mb-8 max-w-prose-wide">
-            Three products that make accessibility practical, scalable, and intelligent — for
+            Three products that make accessibility practical, scalable and intelligent, for
             individuals, organisations, and the web.
           </p>
           <ul className="grid grid-cols-1 lg:grid-cols-3 gap-6" role="list">

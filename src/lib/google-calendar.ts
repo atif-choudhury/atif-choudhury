@@ -215,7 +215,7 @@ export async function createCalendarEvent(opts: {
     const requestId = `atif-booking-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
 
     const eventBody = {
-      summary: `Booking: ${opts.attendeeName}${opts.organisation ? ` — ${opts.organisation}` : ''} (${opts.enquiryType})`,
+      summary: `Booking: ${opts.attendeeName}${opts.organisation ? `, ${opts.organisation}` : ''} (${opts.enquiryType})`,
       description: [
         `Enquiry type: ${opts.enquiryType}`,
         `Attendee: ${opts.attendeeName}`,

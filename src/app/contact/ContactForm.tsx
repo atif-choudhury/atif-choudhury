@@ -81,7 +81,7 @@ export function ContactForm() {
       >
         <CheckCircle2 size={40} className="text-teal mx-auto mb-4" aria-hidden="true" />
         <h2 className="font-serif font-bold text-display-sm text-navy mb-2">
-          Message sent — thank you.
+          Message sent, thank you.
         </h2>
         <p className="font-sans text-body-md text-text-secondary">
           Atif&apos;s team will be in touch within two working days. You should also receive a copy

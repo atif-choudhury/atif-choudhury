@@ -35,7 +35,7 @@ const contactSchema = z.object({
   audienceSize: z.string().max(100).optional(),
   message: z.string().min(10).max(2000),
   preferredTime: z.string().optional(),
-  // Honeypot field — must be empty
+  // Honeypot field, must be empty
   website: z.string().max(0).optional(),
 })
 
@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
 
   const data = result.data
 
-  // Honeypot check — bots fill this field
+  // Honeypot check, bots fill this field
   if (data.website && data.website.length > 0) {
     // Silently succeed to fool bots
     return NextResponse.json({ success: true })
@@ -115,7 +115,7 @@ export async function POST(request: NextRequest) {
 <head><meta charset="UTF-8"><title>New enquiry from ${name}</title></head>
 <body style="font-family: Inter, system-ui, sans-serif; color: #1B2A4A; max-width: 600px; margin: 0 auto; padding: 24px;">
   <div style="background: #005F5F; color: white; padding: 20px 24px; border-radius: 8px 8px 0 0;">
-    <h1 style="margin: 0; font-size: 20px; font-weight: 700;">New enquiry — ${enquiryLabel}</h1>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700;">New enquiry, ${enquiryLabel}</h1>
     <p style="margin: 4px 0 0; opacity: 0.8; font-size: 14px;">via atifchoudhury.com</p>
   </div>
   <div style="background: #F8F5F0; padding: 24px; border: 1px solid #D4CFC8; border-top: none; border-radius: 0 0 8px 8px;">
@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
 `
 
   const emailPlainText = `
-New enquiry — ${enquiryLabel}
+New enquiry, ${enquiryLabel}
 via atifchoudhury.com
 
 Name: ${name}

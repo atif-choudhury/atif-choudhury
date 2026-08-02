@@ -33,7 +33,7 @@ export function SpeakingAdvisory() {
     >
       <div className="container-content">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          {/* Left — text */}
+          {/* Left, text */}
           <div>
             <p className="section-label mb-3">What I help leaders do</p>
             <h2
@@ -78,7 +78,7 @@ export function SpeakingAdvisory() {
             </Link>
           </div>
 
-          {/* Right — Atif photo */}
+          {/* Right, Atif photo */}
           <div className="flex justify-center lg:justify-end">
             <div className="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[440px] lg:h-[440px]">
               <Image

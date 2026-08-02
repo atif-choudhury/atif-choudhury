@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     locale: 'en_GB',
     url: 'https://atifchoudhury.com',
     siteName: 'Atif Choudhury',
-    title: 'Atif Choudhury — Inclusive Systems Thinker, Speaker & Advisor',
+    title: 'Atif Choudhury: Social Entrepreneur, Speaker & Adviser',
     description:
       'Helping organisations design better futures for disabled and neurodivergent people through technology, culture and practical change.',
     images: [
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
         url: '/images/og-default.jpg',
         width: 1200,
         height: 630,
-        alt: 'Atif Choudhury — Inclusive Systems Thinker, Speaker & Advisor',
+        alt: 'Atif Choudhury: Social Entrepreneur, Speaker & Adviser',
         type: 'image/jpeg',
       },
     ],
@@ -81,10 +81,10 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@AtifChoudhury',
     creator: '@AtifChoudhury',
-    title: 'Atif Choudhury — Inclusive Systems Thinker, Speaker & Advisor',
+    title: 'Atif Choudhury: Social Entrepreneur, Speaker & Adviser',
     description:
       'Helping organisations design better futures for disabled and neurodivergent people through technology, culture and practical change.',
-    images: [{ url: 'https://atifchoudhury.com/images/og-default.jpg', width: 1200, height: 630, alt: 'Atif Choudhury — Inclusive Systems Thinker, Speaker & Advisor' }],
+    images: [{ url: 'https://atifchoudhury.com/images/og-default.jpg', width: 1200, height: 630, alt: 'Atif Choudhury: Social Entrepreneur, Speaker & Adviser' }],
   },
   robots: {
     index: true,

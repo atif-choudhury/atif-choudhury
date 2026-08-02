@@ -4,13 +4,13 @@ import Link from 'next/link'
 import { ArrowRight, Award } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'About | Atif Choudhury — Social Entrepreneur, Speaker & Adviser',
+  title: 'About | Atif Choudhury: Social Entrepreneur, Speaker & Adviser',
   description:
-    'From Palestinian fair trade to disability justice to workplace accessibility — three decades of building fairer systems. Social entrepreneur, speaker and adviser.',
+    'From Palestinian fair trade to disability justice to workplace accessibility: three decades of building fairer systems. Social entrepreneur, speaker and adviser.',
   alternates: { canonical: 'https://atifchoudhury.com/about' },
   openGraph: {
     title: 'About Atif Choudhury | Social Entrepreneur, Speaker & Adviser',
-    description: 'From Palestinian fair trade to disability justice to workplace accessibility — three decades of building fairer systems.',
+    description: 'From Palestinian fair trade to disability justice to workplace accessibility: three decades of building fairer systems.',
     url: 'https://atifchoudhury.com/about',
   },
 }
@@ -25,11 +25,11 @@ const advisoryRoles = [
 ]
 
 const awards = [
-  { title: 'Honorary Doctorate — to be conferred by SOAS', year: 'September 2026' },
+  { title: 'Honorary Doctorate, to be conferred by SOAS', year: 'September 2026' },
   { title: 'Diversity Power List', year: '2025/26' },
   { title: 'Disability Power 100', year: '2025' },
   { title: 'Inspirational D&I Leaders List', year: '2024' },
-  { title: 'National Diversity Awards — Finalist', year: '2023' },
+  { title: 'National Diversity Awards, Finalist', year: '2023' },
   { title: 'Global Equality and Diversity Award', year: '2018' },
   { title: 'ADSHE Assistive Technology Good Practice Award', year: '' },
 ]
@@ -54,7 +54,7 @@ export default function AboutPage() {
                 <span className="text-white/60" aria-hidden="true">.</span>
               </h1>
               <p className="font-sans text-body-lg text-white/75 max-w-prose-wide">
-                Across Palestinian fair trade, disability justice, social enterprise, technology and workplace change — I turn values into practical structures that widen participation.
+                Across Palestinian fair trade, disability justice, social enterprise, technology and workplace change, I turn values into practical structures that widen participation.
               </p>
             </div>
             <div className="flex justify-center lg:justify-end">
@@ -82,17 +82,17 @@ export default function AboutPage() {
                 What I learned to notice
               </h2>
               <p className="font-sans text-body-lg text-text-secondary">
-                I grew up on Thamesmead — one of London&apos;s largest council estates — as the child of Bengali immigrants. I am dyslexic and have ADHD. I spent time in foster care. None of that is the point. The point is what it taught me to see.
+                I grew up on Thamesmead, one of London&apos;s largest council estates, as the child of Bengali immigrants. I am dyslexic and have ADHD. I spent time in foster care. None of that is the point. The point is what it taught me to see.
               </p>
               <p className="font-sans text-body-lg text-text-secondary font-medium text-navy">
-                My childhood taught me to see what systems often miss: the possibility in people pushed to the edges. That insight has shaped my life&apos;s work — turning solidarity into enterprise, inclusion into infrastructure and good intentions into practical change.
+                My childhood taught me to see what systems often miss: the possibility in people pushed to the edges. That insight has shaped my life&apos;s work, turning solidarity into enterprise, inclusion into infrastructure and good intentions into practical change.
               </p>
               <p className="font-sans text-body-lg text-text-secondary">
                 The question that connects everything I have built is simple: who is prevented from participating, what creates those barriers, and how do we change the conditions around them?
               </p>
             </div>
 
-            {/* Sidebar — quick facts */}
+            {/* Sidebar, quick facts */}
             <aside aria-label="Key facts about Atif Choudhury">
               <div className="bg-white rounded-2xl border border-border-subtle p-6 space-y-5 sticky top-24">
                 <h3 className="font-serif font-bold text-display-sm text-navy">Key facts</h3>
@@ -132,14 +132,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Part 2: Solidarity made practical — Zaytoun */}
+      {/* Part 2: Solidarity made practical, Zaytoun */}
       <section className="section-py bg-white" aria-labelledby="zaytoun-heading">
         <div className="container-content max-w-3xl">
           <h2 id="zaytoun-heading" className="font-serif text-display-md text-navy mb-6">
             Solidarity made practical
           </h2>
           <p className="font-sans text-body-lg text-text-secondary mb-4">
-            When people wanted a practical way to stand with Palestine, we built one. In 2004, I co-founded Zaytoun — the world&apos;s first Fairtrade Palestinian olive oil social enterprise. We turned solidarity into trade, connection and sustainable livelihoods for farming families.
+            When people wanted a practical way to stand with Palestine, we built one. In 2004, I co-founded Zaytoun, the world&apos;s first Fairtrade Palestinian olive oil social enterprise. We turned solidarity into trade, connection and sustainable livelihoods for farming families.
           </p>
           <p className="font-sans text-body-lg text-text-secondary mb-4">
             Zaytoun proved that values could become commerce without losing their meaning. It won Consumer Facing Social Enterprise of the Year in 2025 and continues to support hundreds of Palestinian producers.
@@ -156,14 +156,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Part 3: Participation made practical — D&A */}
+      {/* Part 3: Participation made practical, D&A */}
       <section className="section-py bg-cream" aria-labelledby="da-heading">
         <div className="container-content max-w-3xl">
           <h2 id="da-heading" className="font-serif text-display-md text-navy mb-6">
             Participation made practical
           </h2>
           <p className="font-sans text-body-lg text-text-secondary mb-4">
-            I founded Diversity and Ability — a disabled-led social enterprise that proved lived experience could drive system change. Over fourteen years, we supported more than 250,000 individuals and worked with over 200 organisations on digital inclusion, workplace accessibility and social equity.
+            I founded Diversity and Ability, a disabled-led social enterprise that proved lived experience could drive system change. Over fourteen years, we supported more than 250,000 individuals and worked with over 200 organisations on digital inclusion, workplace accessibility and social equity.
           </p>
           <p className="font-sans text-body-lg text-text-secondary">
             D&amp;A showed that participation is not a favour to be granted. It is a design question. If you build the right structures, people do not need to fight their way in.
@@ -171,14 +171,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Part 4: Inclusion made infrastructure — CAM & AXS */}
+      {/* Part 4: Inclusion made infrastructure, CAM & AXS */}
       <section className="section-py bg-white" aria-labelledby="cam-heading">
         <div className="container-content max-w-3xl">
           <h2 id="cam-heading" className="font-serif text-display-md text-navy mb-6">
             Inclusion made infrastructure
           </h2>
           <p className="font-sans text-body-lg text-text-secondary mb-4">
-            Today I lead Calling All Minds as CEO. We build practical tools that help organisations move from reacting to expecting difference. The Anticipatory Welcome is not a slogan — it is a design principle backed by technology.
+            Today I lead Calling All Minds as CEO. We build practical tools that help organisations move from reacting to expecting difference. The Anticipatory Welcome is not a slogan; it is a design principle backed by technology.
           </p>
           <p className="font-sans text-body-lg text-text-secondary mb-4">
             AXS Passport removes barriers before they become problems. AXS Toolbar makes digital content accessible across reading, language, focus and comprehension. AXS Audit identifies and repairs barriers at source, with reporting and accountability.
