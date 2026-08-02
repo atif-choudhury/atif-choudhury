@@ -99,37 +99,50 @@ export async function POST(request: NextRequest) {
   const enquiryLabel = enquiryLabels[data.enquiryType] || data.enquiryType
 
   // Build event datetime strings in London timezone
-  const [year, month, day] = data.date.split('-').map(Number)
+  // Use RFC 3339 format with explicit date/time — Google Calendar API
+  // handles the timezone via the timeZone field, not the ISO offset
   const [hour, minute] = data.time.split(':').map(Number)
+  const endMinute = minute + 15
+  const endHour = hour + Math.floor(endMinute / 60)
+  const endMin = endMinute % 60
 
-  // ISO strings for the event (15-minute slot)
-  const startDateTime = new Date(year, month - 1, day, hour, minute, 0)
-  const endDateTime = new Date(year, month - 1, day, hour, minute + 15, 0)
+  // Build datetime strings as YYYY-MM-DDTHH:MM:SS (no timezone offset)
+  // The timeZone field in the event tells Google Calendar which zone these are in
+  const startDateTimeStr = `${data.date}T${data.time}:00`
+  const endDateTimeStr = `${data.date}T${String(endHour).padStart(2, '0')}:${String(endMin).padStart(2, '0')}:00`
 
-  const formattedDate = startDateTime.toLocaleDateString('en-GB', {
+  const formattedDate = new Date(`${data.date}T12:00:00`).toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   })
-  const formattedTime = `${data.time} – ${String(endDateTime.getHours()).padStart(2, '0')}:${String(endDateTime.getMinutes()).padStart(2, '0')} (London)`
+  const formattedTime = `${data.time} – ${String(endHour).padStart(2, '0')}:${String(endMin).padStart(2, '0')} (London)`
 
   // ============================================================
   // 1. Create Google Calendar event
   // ============================================================
+  let meetLink = ''
   try {
     const auth = getCalendarAuth()
     const calendar = google.calendar({ version: 'v3', auth })
 
-    await calendar.events.insert({
+    const eventResponse = await calendar.events.insert({
       calendarId: process.env.GOOGLE_CALENDAR_ID || 'primary',
+      conferenceDataVersion: 1, // Required to create Google Meet link
       requestBody: {
         summary: `Booking: ${name}${organisation ? ` — ${organisation}` : ''} (${enquiryLabel})`,
         description: `Enquiry type: ${enquiryLabel}\nOrganisation: ${organisation || 'Not provided'}\nGuest email: ${email}\n\nMessage:\n${message}\n\nBooked via atifchoudhury.com`,
         start: {
-          dateTime: startDateTime.toISOString(),
+          dateTime: startDateTimeStr,
           timeZone: 'Europe/London',
         },
         end: {
-          dateTime: endDateTime.toISOString(),
+          dateTime: endDateTimeStr,
           timeZone: 'Europe/London',
+        },
+        conferenceData: {
+          createRequest: {
+            requestId: `booking-${Date.now()}-${Math.random().toString(36).substring(2, 8)}`,
+            conferenceSolutionKey: { type: 'hangoutsMeet' },
+          },
         },
         reminders: {
           useDefault: false,
@@ -140,6 +153,9 @@ export async function POST(request: NextRequest) {
         },
       },
     })
+    meetLink = eventResponse.data?.conferenceData?.entryPoints?.find(
+      (ep: { entryPointType?: string }) => ep.entryPointType === 'video'
+    )?.uri || eventResponse.data?.hangoutLink || ''
   } catch (calendarError) {
     console.error('Google Calendar event creation failed:', calendarError)
     // Don't fail the whole request — still send the email notification
@@ -170,7 +186,8 @@ export async function POST(request: NextRequest) {
       <tr><td style="padding: 8px 0; font-weight: 600;">Type</td><td>${enquiryLabel}</td></tr>
       ${organisation ? `<tr><td style="padding: 8px 0; font-weight: 600;">Organisation</td><td>${organisation}</td></tr>` : ''}
     </table>
-    <p style="margin: 0 0 8px;">You should also receive a Google Calendar invite shortly.</p>
+    ${meetLink ? `<p style="margin: 0 0 12px;"><strong>Join via Google Meet:</strong> <a href="${meetLink}" style="color: #005F5F; text-decoration: underline;">${meetLink}</a></p>` : ''}
+    <p style="margin: 0 0 8px;">The event has been added to Atif&apos;s calendar.</p>
     <p style="margin: 0 0 16px;">If you need to reschedule or have any questions, please email <a href="mailto:atif@callingallminds.com" style="color: #005F5F; text-decoration: underline;">atif@callingallminds.com</a>.</p>
     <p style="margin: 0;">Looking forward to speaking with you.</p>
   </div>

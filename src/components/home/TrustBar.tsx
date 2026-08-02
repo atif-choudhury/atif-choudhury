@@ -36,7 +36,7 @@ const credentials = [
 export function TrustBar() {
   return (
     <section
-      className="bg-white py-6"
+      className="bg-white py-6 relative z-10 -mb-px"
       aria-label="Key credentials and roles"
     >
       <div className="container-content">
