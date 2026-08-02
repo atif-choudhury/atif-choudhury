@@ -35,26 +35,22 @@ export function CurrentWork() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Left — CAM brand block */}
           <div>
-            {/* CAM Logo placeholder */}
+            {/* CAM Logo */}
             <div className="mb-5">
               <Link
                 href="https://callingallminds.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 rounded"
+                className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 rounded"
                 aria-label="Visit Calling All Minds website"
               >
-                <div className="w-14 h-14 rounded-xl bg-teal flex items-center justify-center">
-                  <span
-                    className="font-serif font-black text-white text-lg leading-none"
-                    aria-hidden="true"
-                  >
-                    CAM
-                  </span>
-                </div>
-                <span className="font-serif font-bold text-display-sm text-navy">
-                  Calling All Minds
-                </span>
+                <Image
+                  src="/images/calling-all-minds-logo.webp"
+                  alt="Calling All Minds"
+                  width={220}
+                  height={62}
+                  className="h-12 w-auto"
+                />
               </Link>
             </div>
 

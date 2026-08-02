@@ -99,6 +99,7 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'Moving beyond traditional disability labels to create workplace environments where everyone feels safe to request the support they need.',
     href: 'https://callingallminds.com/insights/beyond-labels-psychological-safety',
     image: '/images/thinking/beyond-labels-psychological-safety.webp',
+    featured: true,
   },
   {
     id: 'authenticity-is-a-privilege',
