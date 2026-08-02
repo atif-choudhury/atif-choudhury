@@ -1,7 +1,9 @@
 import type { ThinkingItem } from '@/types'
 
 // All items sorted by date descending (newest first)
+// Dates verified against CAM website source files
 export const thinkingItems: ThinkingItem[] = [
+
   // ─── 2026 ────────────────────────────────────────────────────────────────────
   {
     id: 'beyond-awareness-global-accessibility',
@@ -16,6 +18,18 @@ export const thinkingItems: ThinkingItem[] = [
     featured: true,
   },
   {
+    id: 'anticipatory-welcome-cpd-june2026',
+    type: 'video',
+    title: 'Anticipatory Welcome: Creating Psychological Safety from First Contact',
+    publication: 'Calling All Minds CPD Event',
+    date: '2026-06',
+    watchTime: '44 min watch',
+    excerpt: 'A CPD event exploring how organisations can create psychological safety from the very first point of contact with disabled and neurodivergent people.',
+    href: 'https://www.youtube.com/watch?v=Eokymm0vEM8',
+    image: '/images/thinking/anticipatory-welcome-cpd-june2026.webp',
+    featured: true,
+  },
+  {
     id: 'accessibility-workplace-add-on',
     type: 'article',
     title: 'Accessibility is no longer a workplace add-on. It is a workforce participation issue',
@@ -24,7 +38,7 @@ export const thinkingItems: ThinkingItem[] = [
     readTime: '5 min read',
     excerpt: 'Global Accessibility Awareness Day is a useful moment to talk about inclusion. But inclusion that cannot be accessed is not inclusion.',
     href: 'https://callingallminds.com/insights/accessibility-is-no-longer-a-workplace-add-on',
-    image: '/images/thinking/neurodiversity-at-work.webp',
+    image: '/images/thinking/accessibility-workplace-add-on.webp',
     featured: true,
   },
   {
@@ -37,18 +51,6 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'Celebrating Global Accessibility Awareness Day 2026 — a conversation with Peter Holbrook on accessibility, social enterprise and systemic change.',
     href: 'https://www.youtube.com/watch?v=iXxvJ5A8fr4',
     image: '/images/thinking/atif-peter-holbrook-gaad2026.webp',
-    featured: true,
-  },
-  {
-    id: 'anticipatory-welcome-cpd-june2026',
-    type: 'video',
-    title: 'Anticipatory Welcome: Creating Psychological Safety from First Contact',
-    publication: 'Calling All Minds CPD Event',
-    date: '2026-06',
-    watchTime: '44 min watch',
-    excerpt: 'A CPD event exploring how organisations can create psychological safety from the very first point of contact with disabled and neurodivergent people.',
-    href: 'https://www.youtube.com/watch?v=Eokymm0vEM8',
-    image: '/images/thinking/anticipatory-welcome-cpd-june2026.webp',
     featured: true,
   },
   {
@@ -75,7 +77,6 @@ export const thinkingItems: ThinkingItem[] = [
     excerpt: 'We stand at the precipice, where human-centred solutions must rise to meet human-centred needs. The next revolution in equity will be led not by technology alone.',
     href: 'https://callingallminds.com/insights/we-stand-at-the-precipice',
     image: '/images/thinking/we-stand-at-the-precipice.webp',
-    featured: true,
   },
   {
     id: 'neurodiversity-pride-keynote',
@@ -89,17 +90,6 @@ export const thinkingItems: ThinkingItem[] = [
     image: '/images/thinking/designing-better-systems.webp',
   },
   {
-    id: 'authenticity-is-a-privilege',
-    type: 'article',
-    title: 'Authenticity Is A Privilege: Not Everyone Has It',
-    publication: 'Calling All Minds',
-    date: '2025-04',
-    readTime: '6 min read',
-    excerpt: 'My Whole Self Day is an opportunity to celebrate authenticity at work. But not everyone has the liberty to bring their whole selves to work.',
-    href: 'https://callingallminds.com/insights/authenticity-is-a-privilege',
-    image: '/images/thinking/authenticity-is-a-privilege.webp',
-  },
-  {
     id: 'beyond-labels-psychological-safety',
     type: 'article',
     title: 'Beyond Labels: Creating Psychological Safety Through Inclusive Adjustments',
@@ -107,8 +97,19 @@ export const thinkingItems: ThinkingItem[] = [
     date: '2025-04',
     readTime: '7 min read',
     excerpt: 'Moving beyond traditional disability labels to create workplace environments where everyone feels safe to request the support they need.',
-    href: 'https://callingallminds.com/insights',
-    image: '/images/thinking/building-inclusive-organisations.webp',
+    href: 'https://callingallminds.com/insights/beyond-labels-psychological-safety',
+    image: '/images/thinking/beyond-labels-psychological-safety.webp',
+  },
+  {
+    id: 'authenticity-is-a-privilege',
+    type: 'article',
+    title: 'Authenticity Is A Privilege: Not Everyone Has It',
+    publication: 'Calling All Minds',
+    date: '2025-03',
+    readTime: '6 min read',
+    excerpt: 'My Whole Self Day is an opportunity to celebrate authenticity at work. But not everyone has the liberty to bring their whole selves to work.',
+    href: 'https://callingallminds.com/insights/authenticity-is-a-privilege',
+    image: '/images/thinking/authenticity-is-a-privilege.webp',
   },
 
   // ─── 2024 ────────────────────────────────────────────────────────────────────
