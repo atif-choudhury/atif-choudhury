@@ -3,7 +3,7 @@ import { Users, MessageSquare, Mic, Shield, Globe } from 'lucide-react'
 const credentials = [
   {
     icon: Users,
-    title: 'Co-founder,',
+    title: 'CEO,',
     subtitle: 'Calling All Minds',
     href: 'https://callingallminds.com',
   },
@@ -36,8 +36,7 @@ const credentials = [
 export function TrustBar() {
   return (
     <section
-      className="bg-white py-6 border-t border-b"
-      style={{ borderColor: '#D4CFC8' }}
+      className="bg-white py-6 shadow-[0_1px_0_0_#D4CFC8,0_-1px_0_0_#D4CFC8]"
       aria-label="Key credentials and roles"
     >
       <div className="container-content">

@@ -189,6 +189,7 @@ export const thinkingItems: ThinkingItem[] = [
     watchTime: 'Ongoing series',
     excerpt: 'A podcast series exploring neuroinclusion across cultures, systems, and lived experiences.',
     href: 'https://neuroinclusion.buzzsprout.com/',
+    image: '/images/thinking/neuroinclusion-podcast.webp',
   },
 
   // ─── 2023 ────────────────────────────────────────────────────────────────────
@@ -223,6 +224,7 @@ export const thinkingItems: ThinkingItem[] = [
     readTime: '8 min read',
     excerpt: 'Introducing the concept of the Anticipatory Welcome — designing inclusion before people arrive, not as an afterthought.',
     href: 'https://www.hrmagazine.co.uk/content/comment/an-anticipatory-welcome-the-key-to-thriving-for-black-and-brown-neurodiverse-talent',
+    image: '/images/thinking/anticipatory-welcome-article.webp',
   },
   {
     id: 'pushback-edi',
@@ -233,6 +235,7 @@ export const thinkingItems: ThinkingItem[] = [
     readTime: '5 min read',
     excerpt: 'Why resistance to equality, diversity and inclusion work is a signal to go deeper, not a reason to retreat.',
     href: 'https://hrzone.com/pushback-against-edi-is-an-opportunity-not-a-barrier/',
+    image: '/images/thinking/pushback-edi.webp',
   },
   {
     id: 'welsh-parliament-keynote',
@@ -256,6 +259,7 @@ export const thinkingItems: ThinkingItem[] = [
     readTime: '4 min read',
     excerpt: 'A personal reflection on identity, mental health, and what it means to bring your whole self to work.',
     href: 'https://mhfaengland.org/mhfa-centre/blog/my-whole-self-atif-choudhury/',
+    image: '/images/thinking/my-whole-self.webp',
   },
   {
     id: 'diversity-social-change-superpower',
@@ -266,6 +270,7 @@ export const thinkingItems: ThinkingItem[] = [
     watchTime: '12 min watch',
     excerpt: 'How embracing diversity as a strategic asset — not a compliance requirement — unlocks transformative social change.',
     href: 'https://www.pioneerspost.com/videos/20220708/diversity-social-change-superpower-olive-oil-entrepreneur-atif-choudhury',
+    image: '/images/thinking/diversity-social-change-superpower.webp',
   },
 ]
 

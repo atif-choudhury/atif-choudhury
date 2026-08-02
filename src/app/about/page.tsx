@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const careerMilestones = [
   {
     org: 'Calling All Minds',
-    role: 'CEO & Co-founder',
+    role: 'CEO',
     period: 'Current',
     description:
       'Leading a neuro-inclusion social enterprise that brings together specialist training, 1-2-1 support, and accessibility technology. Products include AXS Passport, AXS Toolbar, and AXS Audit.',

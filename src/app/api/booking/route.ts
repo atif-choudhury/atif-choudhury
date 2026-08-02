@@ -164,7 +164,7 @@ export async function POST(request: NextRequest) {
 <body style="font-family: Inter, system-ui, sans-serif; color: #1B2A4A; max-width: 600px; margin: 0 auto; padding: 24px;">
   <div style="background: #005F5F; color: white; padding: 20px 24px; border-radius: 8px 8px 0 0;">
     <h1 style="margin: 0; font-size: 20px; font-weight: 700;">Booking confirmed</h1>
-    <p style="margin: 4px 0 0; opacity: 0.8; font-size: 14px;">atifchoudhury.com</p>
+    <p style="margin: 4px 0 0; color: #F8F5F0; font-size: 14px;">atifchoudhury.com</p>
   </div>
   <div style="background: #F8F5F0; padding: 24px; border: 1px solid #D4CFC8; border-top: none; border-radius: 0 0 8px 8px;">
     <p style="margin: 0 0 16px;">Hi ${name},</p>
@@ -176,7 +176,7 @@ export async function POST(request: NextRequest) {
       ${organisation ? `<tr><td style="padding: 8px 0; font-weight: 600;">Organisation</td><td>${organisation}</td></tr>` : ''}
     </table>
     <p style="margin: 0 0 8px;">You should also receive a Google Calendar invite shortly.</p>
-    <p style="margin: 0 0 16px;">If you need to reschedule or have any questions, please email <a href="mailto:atif@callingallminds.com" style="color: #1B2A4A; text-decoration: underline;">atif@callingallminds.com</a>.</p>
+    <p style="margin: 0 0 16px;">If you need to reschedule or have any questions, please email <a href="mailto:atif@callingallminds.com" style="color: #005F5F; text-decoration: underline;">atif@callingallminds.com</a>.</p>
     <p style="margin: 0;">Looking forward to speaking with you.</p>
   </div>
   <p style="font-size: 12px; color: #5A6A85; margin-top: 16px; text-align: center;">atifchoudhury.com</p>
@@ -190,12 +190,12 @@ export async function POST(request: NextRequest) {
 <body style="font-family: Inter, system-ui, sans-serif; color: #1B2A4A; max-width: 600px; margin: 0 auto; padding: 24px;">
   <div style="background: #005F5F; color: white; padding: 20px 24px; border-radius: 8px 8px 0 0;">
     <h1 style="margin: 0; font-size: 20px; font-weight: 700;">New booking — ${enquiryLabel}</h1>
-    <p style="margin: 4px 0 0; opacity: 0.8; font-size: 14px;">via atifchoudhury.com</p>
+    <p style="margin: 4px 0 0; color: #F8F5F0; font-size: 14px;">via atifchoudhury.com</p>
   </div>
   <div style="background: #F8F5F0; padding: 24px; border: 1px solid #D4CFC8; border-top: none; border-radius: 0 0 8px 8px;">
     <table style="width: 100%; border-collapse: collapse;">
       <tr><td style="padding: 8px 0; font-weight: 600; width: 140px;">Name</td><td>${name}</td></tr>
-      <tr><td style="padding: 8px 0; font-weight: 600;">Email</td><td><a href="mailto:${email}" style="color: #1B2A4A; text-decoration: underline;">${email}</a></td></tr>
+      <tr><td style="padding: 8px 0; font-weight: 600;">Email</td><td><a href="mailto:${email}" style="color: #005F5F; text-decoration: underline;">${email}</a></td></tr>
       ${organisation ? `<tr><td style="padding: 8px 0; font-weight: 600;">Organisation</td><td>${organisation}</td></tr>` : ''}
       <tr><td style="padding: 8px 0; font-weight: 600;">Date</td><td>${formattedDate}</td></tr>
       <tr><td style="padding: 8px 0; font-weight: 600;">Time</td><td>${formattedTime}</td></tr>

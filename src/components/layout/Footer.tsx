@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+
 import { Mail } from 'lucide-react'
 
 // LinkedIn and X/Twitter SVG icons (lucide-react v1 removed branded icons)
@@ -95,23 +95,7 @@ export function Footer() {
             <p className="mt-2 font-sans text-body-sm text-white/60 max-w-xs">
               Inclusive systems thinker, speaker and advisor.
             </p>
-            <div className="mt-4">
-              <Link
-                href="https://callingallminds.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Calling All Minds — visit website"
-                className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-navy rounded"
-              >
-                <Image
-                  src="/images/calling-all-minds-logo.webp"
-                  alt="Calling All Minds"
-                  width={140}
-                  height={40}
-                  className="h-8 w-auto opacity-80 hover:opacity-100 transition-opacity duration-150"
-                />
-              </Link>
-            </div>
+
           </div>
 
           {/* Navigation */}
