@@ -1,20 +1,19 @@
 /** @type {import('next').NextConfig} */
 
 const ContentSecurityPolicy = `
-  default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://app.posthog.com https://eu.posthog.com https://at.callingallminds.com https://calendar.google.com https://apis.google.com https://callingallminds.com;
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://callingallminds.com https://cdnjs.cloudflare.com https://fonts.cdnfonts.com;
-  font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://fonts.cdnfonts.com;
-  img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://lh3.googleusercontent.com https://callingallminds.com https://axspassport.com;
-  connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://app.posthog.com https://eu.posthog.com https://at.callingallminds.com https://www.googleapis.com https://calendar.google.com https://callingallminds.com;
-  frame-src 'self' https://calendar.google.com https://www.google.com;
-  media-src 'self' data: blob:;
-  worker-src 'self' blob:;
-  child-src 'self' blob:;
+  default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;
+  script-src * 'unsafe-inline' 'unsafe-eval' data: blob:;
+  style-src * 'unsafe-inline' data: blob:;
+  font-src * data: blob:;
+  img-src * data: blob:;
+  connect-src *;
+  frame-src *;
+  media-src * data: blob:;
+  worker-src * blob:;
+  child-src * blob:;
   frame-ancestors 'self' https://callingallminds.com https://*.callingallminds.com;
   base-uri 'self';
   form-action 'self';
-  upgrade-insecure-requests;
 `.replace(/\s{2,}/g, ' ').trim()
 
 const securityHeaders = [
