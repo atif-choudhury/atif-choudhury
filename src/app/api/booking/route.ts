@@ -163,7 +163,7 @@ export async function POST(request: NextRequest) {
       },
     })
     meetLink = eventResponse.data?.conferenceData?.entryPoints?.find(
-      (ep: { entryPointType?: string }) => ep.entryPointType === 'video'
+      (ep) => ep.entryPointType === 'video'
     )?.uri || eventResponse.data?.hangoutLink || ''
   } catch (calendarError) {
     console.error('Google Calendar event creation failed:', calendarError)
