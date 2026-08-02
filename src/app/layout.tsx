@@ -43,7 +43,7 @@ export const metadata: Metadata = {
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
     ],
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
     other: [{ rel: 'manifest', url: '/site.webmanifest' }],
   },
   keywords: [
@@ -73,6 +73,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: 'Atif Choudhury — Inclusive Systems Thinker, Speaker & Advisor',
+        type: 'image/jpeg',
       },
     ],
   },
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
     title: 'Atif Choudhury — Inclusive Systems Thinker, Speaker & Advisor',
     description:
       'Helping organisations design better futures for disabled and neurodivergent people through technology, culture and practical change.',
-    images: ['/images/og-default.jpg'],
+    images: [{ url: 'https://atifchoudhury.com/images/og-default.jpg', width: 1200, height: 630, alt: 'Atif Choudhury — Inclusive Systems Thinker, Speaker & Advisor' }],
   },
   robots: {
     index: true,
