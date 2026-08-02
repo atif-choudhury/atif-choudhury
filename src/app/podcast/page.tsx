@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Headphones, ExternalLink } from 'lucide-react'
 
@@ -74,37 +75,55 @@ export default function PodcastPage() {
         aria-labelledby="podcast-heading"
       >
         <div className="container-content">
-          <div className="max-w-3xl">
-            <p className="section-label text-white/60 mb-3">Podcast</p>
-            <h1
-              id="podcast-heading"
-              className="font-serif text-display-xl text-white mb-5 text-balance"
-            >
-              Neuroinclusion: Across the Pond and Beyond
-              <span className="text-white/60" aria-hidden="true">.</span>
-            </h1>
-            <p className="font-sans text-body-lg text-white/75 mb-6 max-w-prose-wide">
-              A podcast series I co-host with Pasha Marlowe, exploring neuroinclusion across cultures, systems, and lived experiences. We bring together British and American perspectives on neurodiversity, mental health, work and belonging.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href="https://podcasts.apple.com/nz/podcast/neuroinclusion-across-the-pond-and-beyond/id1548282200"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            {/* Text */}
+            <div>
+              <p className="section-label text-white/60 mb-3">Podcast</p>
+              <h1
+                id="podcast-heading"
+                className="font-serif text-display-xl text-white mb-5 text-balance"
               >
-                <Headphones size={17} aria-hidden="true" />
-                Listen on Apple Podcasts
-                <ExternalLink size={14} aria-hidden="true" />
-              </a>
-              <a
-                href="https://www.youtube.com/@PashaMarlowe/videos"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-              >
-                Watch on YouTube
-              </a>
+                Neuroinclusion: Across the Pond and Beyond
+                <span className="text-white/60" aria-hidden="true">.</span>
+              </h1>
+              <p className="font-sans text-body-lg text-white/75 mb-8 max-w-prose-wide">
+                A podcast I co-host with Pasha Marlowe, exploring neuroinclusion across cultures, systems, and lived experiences. British and American perspectives on neurodiversity, mental health, work and belonging.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="https://podcasts.apple.com/nz/podcast/neuroinclusion-across-the-pond-and-beyond/id1548282200"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  <Headphones size={17} aria-hidden="true" />
+                  Listen on Apple Podcasts
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.youtube.com/@PashaMarlowe/videos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-sans font-semibold text-body-sm bg-transparent text-white border-2 border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy transition-colors duration-150"
+                >
+                  Watch on YouTube
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            {/* Podcast cover art */}
+            <div className="flex justify-center lg:justify-end">
+              <div className="relative w-64 h-64 lg:w-80 lg:h-80 rounded-2xl overflow-hidden shadow-2xl">
+                <Image
+                  src="/images/podcast-cover.webp"
+                  alt="Neuroinclusion: Conversations from Across the Pond and Beyond — podcast cover art showing hosts Pasha and Atif"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 256px, 320px"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -113,34 +132,61 @@ export default function PodcastPage() {
       {/* About the hosts */}
       <section className="section-py bg-cream" aria-labelledby="hosts-heading">
         <div className="container-content">
+          <p className="section-label mb-3">Your hosts</p>
           <h2 id="hosts-heading" className="font-serif text-display-md text-navy mb-8">
-            Your hosts
+            Two continents. One conversation.
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Atif */}
-            <div className="card p-6">
-              <h3 className="font-serif font-bold text-display-sm text-navy mb-2">
-                Atif Choudhury
-              </h3>
-              <p className="font-sans text-body-sm text-teal font-medium mb-3">
-                Social entrepreneur, CEO of Calling All Minds
-              </p>
-              <p className="font-sans text-body-md text-text-secondary">
-                Based in Brighton, UK. Three decades of building fairer systems across disability justice, social enterprise and workplace change. Dyslexic and ADHD. British Bangladeshi.
-              </p>
+            <div className="card p-6 flex items-start gap-5">
+              <div className="flex-shrink-0">
+                <div className="relative w-20 h-20 rounded-full overflow-hidden border-2 border-teal/30">
+                  <Image
+                    src="/images/atif-choudhury-headshot.webp"
+                    alt="Atif Choudhury"
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+              <div>
+                <h3 className="font-serif font-bold text-display-sm text-navy mb-1">
+                  Atif Choudhury
+                </h3>
+                <p className="font-sans text-body-sm text-teal font-medium mb-3">
+                  Social entrepreneur, CEO of Calling All Minds
+                </p>
+                <p className="font-sans text-body-md text-text-secondary">
+                  Based in Brighton, UK. Three decades of building fairer systems across disability justice, social enterprise and workplace change. Dyslexic and ADHD. British Bangladeshi.
+                </p>
+              </div>
             </div>
 
             {/* Pasha */}
-            <div className="card p-6">
-              <h3 className="font-serif font-bold text-display-sm text-navy mb-2">
-                Pasha Marlowe, MFT
-              </h3>
-              <p className="font-sans text-body-sm text-teal font-medium mb-3">
-                Neurodiversity speaker, author, therapist
-              </p>
-              <p className="font-sans text-body-md text-text-secondary">
-                Based in the US. Author of &ldquo;Creating Cultures of Neuroinclusion&rdquo;. 32 years as a mental health professional and 55 years of lived experience as a multiply-neurodivergent person. Global wellbeing and relational intelligence speaker.
-              </p>
+            <div className="card p-6 flex items-start gap-5">
+              <div className="flex-shrink-0">
+                <div className="relative w-20 h-20 rounded-full overflow-hidden border-2 border-teal/30">
+                  <Image
+                    src="/images/pasha-marlowe-headshot.webp"
+                    alt="Pasha Marlowe"
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+              <div>
+                <h3 className="font-serif font-bold text-display-sm text-navy mb-1">
+                  Pasha Marlowe, MFT
+                </h3>
+                <p className="font-sans text-body-sm text-teal font-medium mb-3">
+                  Neurodiversity speaker, author, therapist
+                </p>
+                <p className="font-sans text-body-md text-text-secondary">
+                  Based in the US. Author of &ldquo;Creating Cultures of Neuroinclusion&rdquo;. 32 years as a mental health professional and 55 years of lived experience as a multiply-neurodivergent person.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -149,13 +195,14 @@ export default function PodcastPage() {
       {/* Episodes */}
       <section className="section-py bg-white" aria-labelledby="episodes-heading">
         <div className="container-content">
-          <h2 id="episodes-heading" className="font-serif text-display-md text-navy mb-8">
-            Episodes
+          <p className="section-label mb-3">Episodes</p>
+          <h2 id="episodes-heading" className="font-serif text-display-md text-navy mb-4">
+            All episodes
           </h2>
           <p className="font-sans text-body-lg text-text-secondary mb-8 max-w-prose-wide">
-            New episodes returning after September 2026 with guests. Subscribe to be notified.
+            New episodes returning after September 2026 with guests. Subscribe on Apple Podcasts to be notified.
           </p>
-          <ol className="space-y-4" reversed>
+          <ol className="space-y-4">
             {episodes.map(({ number, title, description, duration, youtubeUrl, date }) => (
               <li key={number}>
                 <a
