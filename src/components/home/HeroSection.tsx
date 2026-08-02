@@ -28,13 +28,12 @@ export function HeroSection() {
               id="hero-heading"
               className="font-serif text-display-xl text-navy mb-5 text-balance"
             >
-              Inclusive systems thinker, speaker and advisor
+              I help leaders turn good intentions into systems people can actually experience
               <span className="text-teal" aria-hidden="true">.</span>
             </h1>
 
             <p className="font-sans text-body-lg text-text-secondary mb-8 max-w-prose-wide">
-              Helping organisations design better futures for disabled and neurodivergent people
-              through technology, culture and practical change.
+              Across work, technology, social enterprise and public life — turning solidarity into enterprise, inclusion into infrastructure and values into practical change.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mb-6">
@@ -42,20 +41,11 @@ export function HeroSection() {
                 <Calendar size={17} aria-hidden="true" />
                 Arrange a call
               </Link>
-              <Link
-                href="https://callingallminds.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-              >
-                Explore Calling All Minds
+              <Link href="/thinking" className="btn-secondary">
+                Explore my thinking
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
-
-            <Link href="/thinking" className="btn-text">
-              View all thinking
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
           </div>
 
           {/* Portrait image */}
@@ -63,7 +53,7 @@ export function HeroSection() {
             <div className="relative w-72 h-80 sm:w-96 sm:h-[440px] lg:w-[440px] lg:h-[520px]">
               <Image
                 src="/images/atif-choudhury-hero.webp"
-                alt="Atif Choudhury — inclusive systems thinker, speaker and advisor"
+                alt="Atif Choudhury — social entrepreneur, systems thinker, speaker and adviser"
                 fill
                 priority
                 sizes="(max-width: 640px) 288px, (max-width: 1024px) 384px, 440px"

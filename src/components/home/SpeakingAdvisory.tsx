@@ -1,22 +1,27 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Calendar, Mic, Users, ArrowRight } from 'lucide-react'
+import { Calendar, Mic, Compass, Handshake, Radio, ArrowRight } from 'lucide-react'
 
-const engagements = [
-  {
-    icon: Calendar,
-    title: 'Arrange a call',
-    description: 'Schedule a conversation',
-  },
+const routes = [
   {
     icon: Mic,
-    title: 'Invite Atif to speak',
-    description: 'Conferences, events and panel discussions',
+    title: 'Speaking',
+    description: 'Keynotes, panels, workshops and fireside conversations for conferences and leadership events.',
   },
   {
-    icon: Users,
-    title: 'Discuss advisory support',
-    description: 'Strategy, systems change and product guidance',
+    icon: Compass,
+    title: 'Strategic advisory',
+    description: 'Working with leaders on inclusion strategy, systems design and organisational change.',
+  },
+  {
+    icon: Handshake,
+    title: 'Partnerships',
+    description: 'Collaborations with organisations building fairer systems across work, technology and public life.',
+  },
+  {
+    icon: Radio,
+    title: 'Media and commentary',
+    description: 'Connecting disability, work, race, poverty, technology, social enterprise and public policy.',
   },
 ]
 
@@ -30,36 +35,34 @@ export function SpeakingAdvisory() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Left — text */}
           <div>
-            <p className="section-label mb-3">Speaking, advisory &amp; strategic conversations</p>
+            <p className="section-label mb-3">What I help leaders do</p>
             <h2
               id="speaking-advisory-heading"
               className="font-serif text-display-lg text-navy mb-5"
             >
-              Let&apos;s have a meaningful{' '}
-              <span className="text-teal">conversation</span>.
+              Turn values into practical{' '}
+              <span className="text-teal">change</span>.
             </h2>
             <p className="font-sans text-body-lg text-text-secondary mb-8 max-w-prose-wide">
-              Atif is available for talks, panels, workshops and advisory conversations with
-              organisations working on inclusion, neurodiversity, disability, assistive technology
-              and workplace change.
+              I work with leaders, organisations and movements who want to move beyond intention. Whether that is a keynote that shifts a room, a strategy that reshapes a system, or a partnership that builds something lasting.
             </p>
 
-            {/* Engagement options */}
-            <ul className="space-y-3 mb-8" role="list">
-              {engagements.map(({ icon: Icon, title, description }) => (
+            {/* Four routes */}
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8" role="list">
+              {routes.map(({ icon: Icon, title, description }) => (
                 <li key={title}>
-                  <div className="flex items-center gap-4 p-4 rounded-xl border border-border-subtle bg-white">
+                  <div className="flex items-start gap-3 p-4 rounded-xl border border-border-subtle bg-white">
                     <div
-                      className="flex-shrink-0 w-10 h-10 rounded-full bg-teal-lighter flex items-center justify-center"
+                      className="flex-shrink-0 w-9 h-9 rounded-full bg-teal-lighter flex items-center justify-center mt-0.5"
                       aria-hidden="true"
                     >
-                      <Icon size={18} className="text-teal" />
+                      <Icon size={17} className="text-teal" />
                     </div>
                     <div>
-                      <span className="block font-sans font-semibold text-body-md text-navy">
+                      <span className="block font-sans font-semibold text-body-sm text-navy">
                         {title}
                       </span>
-                      <span className="block font-sans text-body-sm text-text-secondary">
+                      <span className="block font-sans text-body-sm text-text-secondary leading-relaxed">
                         {description}
                       </span>
                     </div>

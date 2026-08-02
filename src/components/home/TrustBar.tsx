@@ -1,4 +1,4 @@
-import { Users, MessageSquare, Mic, Shield, Globe } from 'lucide-react'
+import { Users, Leaf, Globe, Shield, Award } from 'lucide-react'
 
 const credentials = [
   {
@@ -8,16 +8,16 @@ const credentials = [
     href: 'https://callingallminds.com',
   },
   {
-    icon: MessageSquare,
-    title: 'Advisor on assistive',
-    subtitle: 'technology and inclusion',
-    href: '/about',
+    icon: Leaf,
+    title: 'Co-founder,',
+    subtitle: 'Zaytoun CIC',
+    href: 'https://www.zaytoun.uk',
   },
   {
-    icon: Mic,
-    title: 'Speaker on neurodiversity,',
-    subtitle: 'accessibility & systems change',
-    href: '/speaking',
+    icon: Globe,
+    title: 'WHO adviser on',
+    subtitle: 'assistive technology',
+    href: 'https://www.who.int/',
   },
   {
     icon: Shield,
@@ -26,10 +26,10 @@ const credentials = [
     href: 'https://www.disabilityrightsuk.org/',
   },
   {
-    icon: Globe,
-    title: 'WHO advisor on',
-    subtitle: 'assistive technology',
-    href: 'https://www.who.int/',
+    icon: Award,
+    title: 'Diversity',
+    subtitle: 'Power List 2025/26',
+    href: 'https://diversitypowerlist.com/atif-choudhury/',
   },
 ]
 
