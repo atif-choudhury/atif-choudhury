@@ -120,10 +120,9 @@ export async function POST(request: NextRequest) {
 
     await calendar.events.insert({
       calendarId: process.env.GOOGLE_CALENDAR_ID || 'primary',
-      sendUpdates: 'all', // sends Google Calendar invites to attendees
       requestBody: {
         summary: `Booking: ${name}${organisation ? ` — ${organisation}` : ''} (${enquiryLabel})`,
-        description: `Enquiry type: ${enquiryLabel}\nOrganisation: ${organisation || 'Not provided'}\n\nMessage:\n${message}\n\nBooked via atifchoudhury.com`,
+        description: `Enquiry type: ${enquiryLabel}\nOrganisation: ${organisation || 'Not provided'}\nGuest email: ${email}\n\nMessage:\n${message}\n\nBooked via atifchoudhury.com`,
         start: {
           dateTime: startDateTime.toISOString(),
           timeZone: 'Europe/London',
@@ -132,10 +131,6 @@ export async function POST(request: NextRequest) {
           dateTime: endDateTime.toISOString(),
           timeZone: 'Europe/London',
         },
-        attendees: [
-          { email: process.env.GOOGLE_CALENDAR_ID || 'atif@callingallminds.com', displayName: 'Atif Choudhury' },
-          { email, displayName: name },
-        ],
         reminders: {
           useDefault: false,
           overrides: [
@@ -164,7 +159,7 @@ export async function POST(request: NextRequest) {
 <body style="font-family: Inter, system-ui, sans-serif; color: #1B2A4A; max-width: 600px; margin: 0 auto; padding: 24px;">
   <div style="background: #005F5F; color: white; padding: 20px 24px; border-radius: 8px 8px 0 0;">
     <h1 style="margin: 0; font-size: 20px; font-weight: 700;">Booking confirmed</h1>
-    <p style="margin: 4px 0 0; color: #F8F5F0; font-size: 14px;">atifchoudhury.com</p>
+    <p style="margin: 4px 0 0; font-size: 14px;"><a href="https://atifchoudhury.com" style="color: #FFFFFF !important; text-decoration: none !important;">atifchoudhury.com</a></p>
   </div>
   <div style="background: #F8F5F0; padding: 24px; border: 1px solid #D4CFC8; border-top: none; border-radius: 0 0 8px 8px;">
     <p style="margin: 0 0 16px;">Hi ${name},</p>
@@ -190,7 +185,7 @@ export async function POST(request: NextRequest) {
 <body style="font-family: Inter, system-ui, sans-serif; color: #1B2A4A; max-width: 600px; margin: 0 auto; padding: 24px;">
   <div style="background: #005F5F; color: white; padding: 20px 24px; border-radius: 8px 8px 0 0;">
     <h1 style="margin: 0; font-size: 20px; font-weight: 700;">New booking — ${enquiryLabel}</h1>
-    <p style="margin: 4px 0 0; color: #F8F5F0; font-size: 14px;">via atifchoudhury.com</p>
+    <p style="margin: 4px 0 0; font-size: 14px;"><a href="https://atifchoudhury.com" style="color: #FFFFFF !important; text-decoration: none !important;">via atifchoudhury.com</a></p>
   </div>
   <div style="background: #F8F5F0; padding: 24px; border: 1px solid #D4CFC8; border-top: none; border-radius: 0 0 8px 8px;">
     <table style="width: 100%; border-collapse: collapse;">
