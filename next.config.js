@@ -9,6 +9,8 @@ const ContentSecurityPolicy = `
   connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://app.posthog.com https://eu.posthog.com https://at.callingallminds.com https://www.googleapis.com https://calendar.google.com https://callingallminds.com;
   frame-src 'self' https://calendar.google.com https://www.google.com;
   media-src 'self' data: blob:;
+  worker-src 'self' blob:;
+  child-src 'self' blob:;
   frame-ancestors 'self' https://callingallminds.com https://*.callingallminds.com;
   base-uri 'self';
   form-action 'self';
