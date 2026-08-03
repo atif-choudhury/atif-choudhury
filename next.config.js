@@ -100,8 +100,8 @@ const nextConfig = {
     return [
       {
         source: '/(.*)',
-        has: [{ type: 'host', value: 'www.atifchoudhury.com' }],
-        destination: 'https://atifchoudhury.com/:path*',
+        has: [{ type: 'host', value: 'atifchoudhury.com' }],
+        destination: 'https://www.atifchoudhury.com/:path*',
         permanent: true,
       },
     ]
