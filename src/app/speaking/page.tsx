@@ -153,7 +153,7 @@ export default function SpeakingPage() {
     <>
       {/* Hero */}
       <section
-        className="relative bg-navy text-white overflow-hidden section-py"
+        className="relative bg-navy text-white section-py"
         aria-labelledby="speaking-heading"
       >
         <div className="container-content">

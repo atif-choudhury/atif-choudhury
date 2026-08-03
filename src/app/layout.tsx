@@ -5,6 +5,7 @@ import './globals.css'
 import { Navigation } from '@/components/layout/Navigation'
 import { Footer } from '@/components/layout/Footer'
 import { CookieConsent } from '@/components/layout/CookieConsent'
+import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { AnalyticsProvider } from '@/components/analytics/AnalyticsProvider'
 
 // ============================================================
@@ -172,6 +173,7 @@ export default function RootLayout({
 
         <AnalyticsProvider>
           <Navigation />
+          <Breadcrumb />
           <main id="main-content" className="flex-1" tabIndex={-1}>
             {children}
           </main>

@@ -82,7 +82,7 @@ export default function AboutPage() {
                 What I learned to notice
               </h2>
               <p className="font-sans text-body-lg text-text-secondary">
-                I grew up on Thamesmead, one of London&apos;s largest council estates, as the child of Bengali immigrants. I am dyslexic and have ADHD. I spent time in foster care. None of that is the point. The point is what it taught me to see.
+                I grew up on Thamesmead, one of London&apos;s largest council estates, as the child of Bengali immigrants. I am dyslexic and have <abbr title="Attention Deficit Hyperactivity Disorder">ADHD</abbr>. I spent time in foster care. None of that is the point. The point is what it taught me to see.
               </p>
               <p className="font-sans text-body-lg text-text-secondary font-medium text-navy">
                 My childhood taught me to see what systems often miss: the possibility in people pushed to the edges. That insight has shaped my life&apos;s work, turning solidarity into enterprise, inclusion into infrastructure and good intentions into practical change.
@@ -179,10 +179,10 @@ export default function AboutPage() {
             Inclusion made infrastructure
           </h2>
           <p className="font-sans text-body-lg text-text-secondary mb-4">
-            Today I lead Calling All Minds as CEO. We build practical tools that help organisations move from reacting to expecting difference. The Anticipatory Welcome is not a slogan; it is a design principle backed by technology.
+            Today I lead Calling All Minds as <abbr title="Chief Executive Officer">CEO</abbr>. We build practical tools that help organisations move from reacting to expecting difference. The Anticipatory Welcome is not a slogan; it is a design principle backed by technology.
           </p>
           <p className="font-sans text-body-lg text-text-secondary mb-4">
-            AXS Passport removes barriers before they become problems. AXS Toolbar makes digital content accessible across reading, language, focus and comprehension. AXS Audit identifies and repairs barriers at source, with reporting and accountability.
+            <abbr title="Accessibility">AXS</abbr> Passport removes barriers before they become problems. <abbr title="Accessibility">AXS</abbr> Toolbar makes digital content accessible across reading, language, focus and comprehension. <abbr title="Accessibility">AXS</abbr> Audit identifies and repairs barriers at source, with reporting and accountability.
           </p>
           <Link href="/calling-all-minds" className="btn-text inline-flex">
             Learn about Calling All Minds

@@ -41,7 +41,7 @@ export function TrustBar() {
     >
       <div className="container-content">
         <ul
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-5"
+          className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-5"
           role="list"
         >
           {credentials.map(({ icon: Icon, title, subtitle, href }) => {
@@ -51,7 +51,7 @@ export function TrustBar() {
                 <a
                   href={href}
                   {...(isExternal
-                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    ? { target: '_blank', rel: 'noopener noreferrer', 'aria-label': title + ' ' + subtitle + ' (opens in new tab)' }
                     : {})}
                   className="flex items-start gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 rounded"
                 >
