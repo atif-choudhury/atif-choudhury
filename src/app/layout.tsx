@@ -30,7 +30,7 @@ const playfair = Playfair_Display({
 // Metadata
 // ============================================================
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.atifchoudhury.com'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://atifchoudhury.com'),
   title: {
     default: 'Atif Choudhury | Inclusive Systems Thinker & Speaker',
     template: '%s | Atif Choudhury',
@@ -57,12 +57,12 @@ export const metadata: Metadata = {
     'Calling All Minds',
     'social enterprise speaker',
   ],
-  authors: [{ name: 'Atif Choudhury', url: 'https://www.atifchoudhury.com' }],
+  authors: [{ name: 'Atif Choudhury', url: 'https://atifchoudhury.com' }],
   creator: 'Atif Choudhury',
   openGraph: {
     type: 'website',
     locale: 'en_GB',
-    url: 'https://www.atifchoudhury.com',
+    url: 'https://atifchoudhury.com',
     siteName: 'Atif Choudhury',
     title: 'Atif Choudhury: Social Entrepreneur, Speaker & Adviser',
     description:
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     title: 'Atif Choudhury: Social Entrepreneur, Speaker & Adviser',
     description:
       'Helping organisations design better futures for disabled and neurodivergent people through technology, culture and practical change.',
-    images: [{ url: 'https://www.atifchoudhury.com/images/og-default.jpg', width: 1200, height: 630, alt: 'Atif Choudhury: Social Entrepreneur, Speaker & Adviser' }],
+    images: [{ url: 'https://atifchoudhury.com/images/og-default.jpg', width: 1200, height: 630, alt: 'Atif Choudhury: Social Entrepreneur, Speaker & Adviser' }],
   },
   robots: {
     index: true,
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://www.atifchoudhury.com',
+    canonical: 'https://atifchoudhury.com',
   },
 }
 
@@ -127,8 +127,8 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'Person',
               name: 'Atif Choudhury',
-              url: 'https://www.atifchoudhury.com',
-              image: 'https://www.atifchoudhury.com/images/atif-choudhury-headshot.jpg',
+              url: 'https://atifchoudhury.com',
+              image: 'https://atifchoudhury.com/images/atif-choudhury-headshot.jpg',
               sameAs: [
                 'https://uk.linkedin.com/in/atif-choudhury',
                 'https://x.com/AtifChoudhury',
