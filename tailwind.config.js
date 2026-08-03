@@ -7,6 +7,9 @@ module.exports = {
   ],
   theme: {
     extend: {
+      screens: {
+        'xs': '375px',
+      },
       colors: {
         // Primary brand colours — all text-use values meet WCAG 2.2 AAA (7:1) on cream
         teal: {

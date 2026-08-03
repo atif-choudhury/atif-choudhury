@@ -21,7 +21,7 @@ export function HeroSection() {
       </div>
 
       <div className="container-content relative">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[560px] py-14 md:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center py-10 md:py-14 lg:min-h-[560px] lg:py-20">
           {/* Text content */}
           <div className="order-2 lg:order-1 max-w-xl">
             <h1
@@ -42,7 +42,7 @@ export function HeroSection() {
                 Arrange a call
               </Link>
               <Link href="/thinking" className="btn-secondary">
-                Explore my thinking
+                View all thinking
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -50,7 +50,7 @@ export function HeroSection() {
 
           {/* Portrait image */}
           <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
-            <div className="relative w-72 h-80 sm:w-96 sm:h-[440px] lg:w-[440px] lg:h-[520px]">
+            <div className="hidden xs:block relative w-72 h-80 sm:w-96 sm:h-[440px] lg:w-[440px] lg:h-[520px]">
               <Image
                 src="/images/atif-choudhury-hero.webp"
                 alt="Atif Choudhury, social entrepreneur, systems thinker, speaker and adviser"

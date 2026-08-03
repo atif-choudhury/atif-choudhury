@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function BookPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-cream">
       {/* Page header */}
       <section className="bg-navy text-white py-14 md:py-20">
         <div className="container-content max-w-3xl">
@@ -31,6 +31,6 @@ export default function BookPage() {
           <BookingFlow />
         </div>
       </section>
-    </main>
+    </div>
   )
 }

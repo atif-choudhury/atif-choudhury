@@ -130,7 +130,7 @@ export default function AboutPage() {
             </aside>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Part 2: Solidarity made practical, Zaytoun */}
       <section className="section-py bg-white" aria-labelledby="zaytoun-heading">

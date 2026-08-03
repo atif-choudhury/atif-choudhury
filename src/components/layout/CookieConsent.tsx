@@ -100,7 +100,7 @@ export function CookieConsent() {
       {/* Banner */}
       <div
         ref={bannerRef}
-        role="dialogue"
+        role="dialog"
         aria-modal="true"
         aria-labelledby="cookie-title"
         aria-describedby="cookie-desc"

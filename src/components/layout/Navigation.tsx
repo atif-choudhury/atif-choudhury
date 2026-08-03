@@ -145,7 +145,7 @@ export function Navigation() {
           id="mobile-menu"
           ref={mobileMenuRef}
           className="md:hidden bg-cream border-t border-border-subtle"
-          role="dialogue"
+          role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
         >

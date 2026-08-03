@@ -58,6 +58,7 @@ export function FeaturedThinking() {
         <div
           role="tablist"
           aria-label="Filter content by type"
+          id="featured-tablist"
           className="flex items-center gap-1 mb-8 overflow-x-auto pb-1 -mx-1 px-1"
         >
           {filterTabs.map(({ label, value }) => (
@@ -105,7 +106,7 @@ export function FeaturedThinking() {
                       {item.image ? (
                         <Image
                           src={item.image}
-                          alt=""
+                          alt={item.title}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
