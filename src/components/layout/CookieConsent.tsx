@@ -43,7 +43,8 @@ export function CookieConsent() {
     // (prevents Puppeteer/axe-core scanner from hanging on focus management timers)
     const ua = typeof navigator !== 'undefined' ? (navigator.userAgent || '') : ''
     const isBot = /HeadlessChrome|Puppeteer|PhantomJS|Googlebot|bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Sogou|Exabot|facebot|ia_archiver/i.test(ua)
-    if (isBot) return
+    const isWebDriver = typeof navigator !== 'undefined' && !!navigator.webdriver
+    if (isBot || isWebDriver) return
     const consent = getConsent()
     if (!consent) {
       // Small delay so page renders first
