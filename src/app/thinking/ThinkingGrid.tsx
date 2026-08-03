@@ -54,7 +54,7 @@ export function ThinkingGrid() {
         <div
           role="tablist"
           aria-label="Filter content by theme"
-          className="flex items-center gap-1 mb-4 overflow-x-auto pb-1 -mx-1 px-1"
+          className="flex flex-wrap gap-1 mb-4"
         >
           {themeTabs.map(({ label, value }) => (
             <button
@@ -63,7 +63,7 @@ export function ThinkingGrid() {
               aria-selected={activeTheme === value}
               onClick={() => setActiveTheme(value)}
               className={clsx(
-                'flex-shrink-0 px-4 py-1.5 rounded-full font-sans font-medium text-body-sm transition-colors duration-150',
+                'px-4 py-1.5 rounded-full font-sans font-medium text-body-sm transition-colors duration-150 max-w-full overflow-wrap-break-word',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2',
                 activeTheme === value
                   ? 'bg-navy text-white'
@@ -79,7 +79,7 @@ export function ThinkingGrid() {
         <div
           role="tablist"
           aria-label="Filter content by format"
-          className="flex items-center gap-1 mb-8 overflow-x-auto pb-1 -mx-1 px-1"
+          className="flex flex-wrap gap-1 mb-2"
         >
           {formatTabs.map(({ label, value }) => (
             <button
@@ -88,7 +88,7 @@ export function ThinkingGrid() {
               aria-selected={activeFormat === value}
               onClick={() => setActiveFormat(value)}
               className={clsx(
-                'flex-shrink-0 px-4 py-1.5 rounded-full font-sans font-medium text-body-sm transition-colors duration-150',
+                'px-4 py-1.5 rounded-full font-sans font-medium text-body-sm transition-colors duration-150 max-w-full overflow-wrap-break-word',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2',
                 activeFormat === value
                   ? 'bg-teal text-white'
@@ -98,10 +98,10 @@ export function ThinkingGrid() {
               {label}
             </button>
           ))}
-          <span className="ml-auto font-sans text-body-sm text-text-muted flex-shrink-0">
-            {displayed.length} item{displayed.length !== 1 ? 's' : ''}
-          </span>
         </div>
+        <p className="font-sans text-body-sm text-text-muted mb-8">
+          {displayed.length} item{displayed.length !== 1 ? 's' : ''}
+        </p>
 
         {/* Grid */}
         {displayed.length > 0 ? (

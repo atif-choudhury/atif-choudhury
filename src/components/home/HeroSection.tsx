@@ -5,7 +5,7 @@ import { ArrowRight, Calendar } from 'lucide-react'
 export function HeroSection() {
   return (
     <section
-      className="relative overflow-hidden bg-cream"
+      className="relative overflow-x-hidden bg-cream"
       aria-labelledby="hero-heading"
     >
       {/* Decorative teal watercolour background element */}
@@ -26,7 +26,7 @@ export function HeroSection() {
           <div className="order-2 lg:order-1 max-w-xl">
             <h1
               id="hero-heading"
-              className="font-serif text-display-xl text-navy mb-5 text-balance"
+              className="font-serif text-display-xl text-navy mb-5 text-balance h-auto min-h-[1em]"
             >
               I help leaders turn good intentions into systems people can actually experience
               <span className="text-teal" aria-hidden="true">.</span>

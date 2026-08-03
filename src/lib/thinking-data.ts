@@ -241,7 +241,7 @@ export const thinkingItems: ThinkingItem[] = [
     date: '2023-09',
     watchTime: '32 min watch',
     excerpt: 'A wide-ranging conversation on what it really takes to build organisations where everyone can thrive.',
-    href: 'https://www.youtube.com/watch?v=Xw6dBmjqDkc',
+    href: 'https://www.youtube.com/@callingallminds',
     image: '/images/thinking/building-inclusive-organisations.webp',
     theme: 'participation-systems',
   },

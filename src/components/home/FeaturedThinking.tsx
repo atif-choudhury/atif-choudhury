@@ -59,7 +59,7 @@ export function FeaturedThinking() {
           role="tablist"
           aria-label="Filter content by type"
           id="featured-tablist"
-          className="flex items-center gap-1 mb-8 overflow-x-auto pb-1 -mx-1 px-1"
+          className="flex flex-wrap gap-1 mb-8"
         >
           {filterTabs.map(({ label, value }) => (
             <button
@@ -68,7 +68,7 @@ export function FeaturedThinking() {
               aria-selected={activeFilter === value}
               onClick={() => setActiveFilter(value)}
               className={clsx(
-                'flex-shrink-0 px-4 py-1.5 rounded-full font-sans font-medium text-body-sm transition-colors duration-150',
+                'px-4 py-1.5 rounded-full font-sans font-medium text-body-sm transition-colors duration-150 max-w-full overflow-wrap-break-word',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2',
                 activeFilter === value
                   ? 'bg-teal text-white'
@@ -76,12 +76,6 @@ export function FeaturedThinking() {
               )}
             >
               {label}
-              {activeFilter === value && (
-                <span
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-teal rounded-full"
-                  aria-hidden="true"
-                />
-              )}
             </button>
           ))}
         </div>

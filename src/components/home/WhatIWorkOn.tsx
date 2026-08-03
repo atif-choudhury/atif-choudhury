@@ -10,6 +10,7 @@ const stories = [
       'When people wanted a practical way to stand with Palestine, we built one. Zaytoun turned solidarity into trade, connection and sustainable livelihoods for farming families.',
     href: 'https://www.zaytoun.uk',
     external: true,
+    ariaLabel: 'Co-founder, Zaytoun CIC: Solidarity made practical (opens in new tab)',
   },
   {
     icon: Users,
@@ -19,6 +20,7 @@ const stories = [
       'I built a disabled-led social enterprise that proved lived experience could drive system change. Over a decade, we supported more than 250,000 people and 200 organisations.',
     href: '/about',
     external: false,
+    ariaLabel: undefined,
   },
   {
     icon: Layers,
@@ -28,6 +30,7 @@ const stories = [
       'I now lead Calling All Minds, building practical tools (AXS Passport, AXS Toolbar and AXS Audit) that help organisations move from reacting to expecting difference.',
     href: '/calling-all-minds',
     external: false,
+    ariaLabel: undefined,
   },
 ]
 
@@ -55,11 +58,12 @@ export function WhatIWorkOn() {
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
           role="list"
         >
-          {stories.map(({ icon: Icon, title, subtitle, description, href, external }) => (
+          {stories.map(({ icon: Icon, title, subtitle, description, href, external, ariaLabel }) => (
             <li key={title}>
               <Link
                 href={href}
                 {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                {...(ariaLabel ? { 'aria-label': ariaLabel } : {})}
                 className="group block p-6 rounded-xl border border-border-subtle bg-white hover:border-teal/40 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 transition-all duration-200 h-full"
               >
                 <div

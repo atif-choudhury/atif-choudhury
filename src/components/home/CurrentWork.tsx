@@ -42,7 +42,7 @@ export function CurrentWork() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 rounded"
-                aria-label="Visit Calling All Minds website"
+                aria-label="Calling All Minds (opens in new tab)"
               >
                 <Image
                   src="/images/calling-all-minds-logo.webp"
@@ -70,8 +70,9 @@ export function CurrentWork() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn-text"
+              aria-label="Calling All Minds (opens in new tab)"
             >
-              Visit Calling All Minds
+              Calling All Minds
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -85,6 +86,7 @@ export function CurrentWork() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`${title}: ${description} (opens in new tab)`}
                     className="group block p-5 rounded-xl border border-border-subtle bg-cream hover:border-teal/40 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 transition-all duration-200 h-full"
                   >
                     <div
