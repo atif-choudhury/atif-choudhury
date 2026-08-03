@@ -178,11 +178,11 @@ export default function RootLayout({
           <Footer />
           <CookieConsent />
         </AnalyticsProvider>
-        {/* AXS Accessibility Toolbar — afterInteractive ensures DOM is ready */}
+        {/* AXS Accessibility Toolbar, lazyOnload avoids preload link that blocks Puppeteer */}
         <Script
           src="https://callingallminds.com/widget/axs-toolbar.js"
           data-key="axs_live_xpKFlfq7x2jLQwKpgXCoP81jm5YDDSru"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       </body>
     </html>
