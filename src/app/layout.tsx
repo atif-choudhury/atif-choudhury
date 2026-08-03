@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
-import Script from 'next/script'
+
 import './globals.css'
 import { Navigation } from '@/components/layout/Navigation'
 import { Footer } from '@/components/layout/Footer'
@@ -178,11 +178,19 @@ export default function RootLayout({
           <Footer />
           <CookieConsent />
         </AnalyticsProvider>
-        {/* AXS Accessibility Toolbar, lazyOnload avoids preload link that blocks Puppeteer */}
-        <Script
-          src="https://callingallminds.com/widget/axs-toolbar.js"
-          data-key="axs_live_xpKFlfq7x2jLQwKpgXCoP81jm5YDDSru"
-          strategy="lazyOnload"
+        {/* AXS Accessibility Toolbar, loaded via inline script to avoid Next.js preload */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                var s = document.createElement('script');
+                s.src = 'https://callingallminds.com/widget/axs-toolbar.js';
+                s.setAttribute('data-key', 'axs_live_xpKFlfq7x2jLQwKpgXCoP81jm5YDDSru');
+                s.async = true;
+                document.body.appendChild(s);
+              })();
+            `,
+          }}
         />
       </body>
     </html>
