@@ -108,6 +108,7 @@ export default function PodcastPage() {
                 >
                   Watch on YouTube
                   <ExternalLink size={14} aria-hidden="true" />
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </div>
             </div>

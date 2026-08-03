@@ -80,7 +80,7 @@ export function SpeakingAdvisory() {
 
           {/* Right, Atif photo */}
           <div className="flex justify-center lg:justify-end">
-            <div className="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[440px] lg:h-[440px]">
+            <div className="hidden xs:block relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[440px] lg:h-[440px]">
               <Image
                 src="/images/atif-choudhury-un.webp"
                 alt="Atif Choudhury speaking at the United Nations"

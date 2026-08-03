@@ -117,7 +117,7 @@ export function ThinkingGrid() {
               const isExternal = item.href.startsWith('http')
               return (
                 <li key={item.id}>
-                  <article className="card h-full flex flex-col overflow-hidden group">
+                  <article className="card h-full flex flex-col group">
                     {/* Thumbnail */}
                     <div className="relative aspect-[16/9] bg-navy-lighter overflow-hidden">
                       {item.image ? (

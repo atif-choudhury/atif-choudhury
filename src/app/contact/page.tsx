@@ -118,6 +118,7 @@ export default function ContactPage() {
                       >
                         <LinkedInIcon size={17} />
                         <span className="font-sans text-body-sm">LinkedIn</span>
+                        <span className="sr-only"> (opens in new tab)</span>
                       </a>
                     </li>
                     <li>
@@ -129,6 +130,7 @@ export default function ContactPage() {
                       >
                         <XIcon size={17} />
                         <span className="font-sans text-body-sm">@AtifChoudhury</span>
+                        <span className="sr-only"> (opens in new tab)</span>
                       </a>
                     </li>
                   </ul>
@@ -151,6 +153,7 @@ export default function ContactPage() {
                         className="font-sans text-body-sm text-teal hover:text-teal-dark underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 rounded"
                       >
                         Champions Speakers
+                        <span className="sr-only"> (opens in new tab)</span>
                       </a>
                     </li>
                     <li>
@@ -161,6 +164,7 @@ export default function ContactPage() {
                         className="font-sans text-body-sm text-teal hover:text-teal-dark underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 rounded"
                       >
                         Diversity &amp; Inclusion Speakers
+                        <span className="sr-only"> (opens in new tab)</span>
                       </a>
                     </li>
                   </ul>

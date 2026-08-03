@@ -100,7 +100,7 @@ export function FeaturedThinking() {
               const isExternal = item.href.startsWith('http')
               return (
                 <li key={item.id}>
-                  <article className="card h-full flex flex-col overflow-hidden">
+                  <article className="card h-full flex flex-col">
                     {/* Thumbnail */}
                     <div className="relative aspect-[16/9] bg-navy-lighter overflow-hidden">
                       {item.image ? (

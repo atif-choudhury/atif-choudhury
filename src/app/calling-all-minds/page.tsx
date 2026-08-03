@@ -252,12 +252,13 @@ export default function CallingAllMindsPage() {
             >
               Visit Calling All Minds
               <ArrowRight size={16} aria-hidden="true" />
+              <span className="sr-only"> (opens in new tab)</span>
             </a>
             <Link
               href="/book"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-sans font-semibold text-body-sm bg-transparent text-white border-2 border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy transition-colors duration-150"
             >
-              Discuss advisory support
+              Arrange a call
             </Link>
           </div>
         </div>

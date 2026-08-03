@@ -152,6 +152,7 @@ export default function AboutPage() {
           >
             Read Zaytoun&apos;s story
             <ArrowRight size={14} aria-hidden="true" />
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
         </div>
       </section>

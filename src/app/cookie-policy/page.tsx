@@ -136,7 +136,7 @@ export default function CookiePolicyPage() {
             </p>
             <Link
               href="/cookie-policy#manage"
-              id="open-cookie-settings"
+              id="open-cookie-settings-policy"
               className="btn-primary inline-flex"
             >
               Manage cookie settings
@@ -157,6 +157,7 @@ export default function CookiePolicyPage() {
                 className="text-teal hover:text-teal-dark underline underline-offset-2"
               >
                 policies.google.com
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
               , and PostHog&apos;s privacy policy at{' '}
               <a
