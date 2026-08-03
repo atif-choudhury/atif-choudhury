@@ -95,17 +95,6 @@ const nextConfig = {
     ]
   },
 
-  // Redirect www to non-www
-  async redirects() {
-    return [
-      {
-        source: '/(.*)',
-        has: [{ type: 'host', value: 'atifchoudhury.com' }],
-        destination: 'https://www.atifchoudhury.com/:path*',
-        permanent: true,
-      },
-    ]
-  },
 }
 
 module.exports = nextConfig
