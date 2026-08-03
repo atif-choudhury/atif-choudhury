@@ -83,7 +83,7 @@ export default function ContactPage() {
       </section>
 
       {/* Main content */}
-      <section className="section-py bg-cream">
+      <div className="section-py bg-cream">
         <div className="container-content">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
             {/* Form, takes 2 columns */}
@@ -184,7 +184,7 @@ export default function ContactPage() {
             </aside>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* FAQ */}
       <section className="section-py bg-white" aria-labelledby="faq-heading">

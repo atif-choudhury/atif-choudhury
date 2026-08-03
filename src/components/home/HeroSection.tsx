@@ -21,12 +21,12 @@ export function HeroSection() {
       </div>
 
       <div className="container-content relative">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center py-10 md:py-14 lg:min-h-[560px] lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 py-10 md:py-16 lg:py-24">
           {/* Text content */}
           <div className="order-2 lg:order-1 max-w-xl">
             <h1
               id="hero-heading"
-              className="font-serif text-display-xl text-navy mb-5 text-balance h-auto min-h-[1em]"
+              className="font-serif text-display-xl text-navy mb-5 text-balance"
             >
               I help leaders turn good intentions into systems people can actually experience
               <span className="text-teal" aria-hidden="true">.</span>

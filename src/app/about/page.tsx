@@ -74,9 +74,10 @@ export default function AboutPage() {
       </section>
 
       {/* Part 1: What I learned to notice */}
-      <section className="section-py bg-cream" aria-labelledby="story-heading">
+      <div className="section-py bg-cream">
         <div className="container-content">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
+            {/* Story heading is inside the content column below */}
             <div className="lg:col-span-2 space-y-5">
               <h2 id="story-heading" className="font-serif text-display-md text-navy">
                 What I learned to notice
@@ -130,7 +131,7 @@ export default function AboutPage() {
             </aside>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Part 2: Solidarity made practical, Zaytoun */}
       <section className="section-py bg-white" aria-labelledby="zaytoun-heading">

@@ -159,11 +159,14 @@ export function ThinkingGrid() {
                         >
                           {item.title}
                           {isExternal && (
-                            <ExternalLink
-                              size={12}
-                              className="inline-block ml-1 mb-0.5 opacity-50"
-                              aria-label="(opens in new tab)"
-                            />
+                            <>
+                              <ExternalLink
+                                size={12}
+                                className="inline-block ml-1 mb-0.5 opacity-50"
+                                aria-hidden="true"
+                              />
+                              <span className="sr-only"> (opens in new tab)</span>
+                            </>
                           )}
                         </a>
                       </h3>

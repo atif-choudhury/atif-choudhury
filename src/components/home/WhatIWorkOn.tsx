@@ -10,7 +10,7 @@ const stories = [
       'When people wanted a practical way to stand with Palestine, we built one. Zaytoun turned solidarity into trade, connection and sustainable livelihoods for farming families.',
     href: 'https://www.zaytoun.uk',
     external: true,
-    ariaLabel: 'Co-founder, Zaytoun CIC: Solidarity made practical (opens in new tab)',
+    ariaLabel: 'Solidarity made practical, Zaytoun CIC (opens in new tab)',
   },
   {
     icon: Users,

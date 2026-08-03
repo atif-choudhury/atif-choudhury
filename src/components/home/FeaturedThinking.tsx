@@ -100,7 +100,7 @@ export function FeaturedThinking() {
                       {item.image ? (
                         <Image
                           src={item.image}
-                          alt={item.title}
+                          alt={`${item.title} — ${item.publication}`}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -137,11 +137,14 @@ export function FeaturedThinking() {
                         >
                           {item.title}
                           {isExternal && (
-                            <ExternalLink
-                              size={13}
-                              className="inline-block ml-1 mb-0.5 opacity-60"
-                              aria-label="(opens in new tab)"
-                            />
+                            <>
+                              <ExternalLink
+                                size={13}
+                                className="inline-block ml-1 mb-0.5 opacity-60"
+                                aria-hidden="true"
+                              />
+                              <span className="sr-only"> (opens in new tab)</span>
+                            </>
                           )}
                         </a>
                       </h3>
