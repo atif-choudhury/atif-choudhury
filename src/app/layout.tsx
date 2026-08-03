@@ -178,20 +178,9 @@ export default function RootLayout({
           <Footer />
           <CookieConsent />
         </AnalyticsProvider>
-        {/* AXS Accessibility Toolbar, loaded via inline script to avoid Next.js preload */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                var s = document.createElement('script');
-                s.src = 'https://callingallminds.com/widget/axs-toolbar.js';
-                s.setAttribute('data-key', 'axs_live_xpKFlfq7x2jLQwKpgXCoP81jm5YDDSru');
-                s.async = true;
-                document.body.appendChild(s);
-              })();
-            `,
-          }}
-        />
+        {/* AXS Accessibility Toolbar */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="https://callingallminds.com/widget/axs-toolbar.js" data-key="axs_live_xpKFlfq7x2jLQwKpgXCoP81jm5YDDSru" />
       </body>
     </html>
   )
