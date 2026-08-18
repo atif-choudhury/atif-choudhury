@@ -37,6 +37,21 @@ function configureGA4() {
     window.dataLayer!.push(args)
   }
 
+  const selector = `script[data-ga4-measurement-id="${GA_ID}"]`
+  const existingScript = document.querySelector(selector)
+
+  // A visitor may change consent more than once. Once the tag is configured,
+  // only the consent state needs updating.
+  if (existingScript) {
+    window.gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    })
+    return
+  }
+
   // Start in denied state, then grant only after the visitor has consented.
   window.gtag('consent', 'default', {
     analytics_storage: 'denied',
@@ -56,9 +71,6 @@ function configureGA4() {
     cookie_flags: 'SameSite=Strict;Secure',
     send_page_view: false,
   })
-
-  const selector = `script[data-ga4-measurement-id="${GA_ID}"]`
-  if (document.querySelector(selector)) return
 
   const script = document.createElement('script')
   script.async = true
