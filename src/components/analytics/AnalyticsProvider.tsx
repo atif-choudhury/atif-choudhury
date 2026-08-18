@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import Script from 'next/script'
 import { getConsent, type ConsentState } from '@/components/layout/CookieConsent'
 
 declare global {
@@ -18,26 +17,59 @@ declare global {
   }
 }
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+/**
+ * GA4 measurement IDs are public identifiers, not secrets. The fallback keeps
+ * the live site collecting data if a Vercel environment value is malformed.
+ */
+const FALLBACK_GA_ID = 'G-NMBJ9EFXKY'
+const rawGaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim()
+const GA_ID = rawGaId && /^G-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : FALLBACK_GA_ID
+
 const PH_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY
 const PH_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://at.callingallminds.com'
 const PH_UI_HOST = 'https://eu.posthog.com'
 
-function initGA() {
-  if (!GA_ID || typeof window === 'undefined') return
+function configureGA4() {
+  if (typeof window === 'undefined') return
+
   window.dataLayer = window.dataLayer || []
-  window.gtag = function (...args: unknown[]) {
+  window.gtag = window.gtag || function (...args: unknown[]) {
     window.dataLayer!.push(args)
   }
+
+  // Start in denied state, then grant only after the visitor has consented.
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  })
+  window.gtag('consent', 'update', {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  })
   window.gtag('js', new Date())
   window.gtag('config', GA_ID, {
     anonymize_ip: true,
     cookie_flags: 'SameSite=Strict;Secure',
+    send_page_view: false,
   })
+
+  const selector = `script[data-ga4-measurement-id="${GA_ID}"]`
+  if (document.querySelector(selector)) return
+
+  const script = document.createElement('script')
+  script.async = true
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`
+  script.dataset.ga4MeasurementId = GA_ID
+  document.head.appendChild(script)
 }
 
 function initPostHog() {
   if (!PH_KEY || typeof window === 'undefined') return
+
   import('posthog-js').then(({ default: posthog }) => {
     if (!window.posthog) {
       posthog.init(PH_KEY, {
@@ -50,78 +82,63 @@ function initPostHog() {
         opt_out_capturing_by_default: false,
       })
       window.posthog = posthog as unknown as typeof window.posthog
+    } else {
+      window.posthog.opt_in_capturing()
     }
   })
+}
+
+function trackPageView(pathname: string) {
+  if (typeof window === 'undefined') return
+
+  window.gtag?.('event', 'page_view', {
+    page_path: pathname,
+    page_location: window.location.href,
+  })
+  window.posthog?.capture('$pageview', { $current_url: window.location.href })
 }
 
 export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
 
-  // Initialise analytics based on stored consent
+  // Initialise analytics only after stored analytics consent is available.
   useEffect(() => {
     const consent = getConsent()
     if (consent?.analytics) {
-      initGA()
+      configureGA4()
       initPostHog()
     }
 
-    // Listen for consent changes (from cookie banner)
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<ConsentState>).detail
+    const handler = (event: Event) => {
+      const detail = (event as CustomEvent<ConsentState>).detail
       if (detail.analytics) {
-        initGA()
+        configureGA4()
         initPostHog()
+        // The current route has not changed, so send its initial page view now.
+        trackPageView(window.location.pathname)
       } else {
         window.posthog?.opt_out_capturing()
         window.gtag?.('consent', 'update', {
           analytics_storage: 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
         })
       }
     }
+
     window.addEventListener('consent-updated', handler)
     return () => window.removeEventListener('consent-updated', handler)
   }, [])
 
-  // Track page views on route change
+  // Track each route transition for visitors who have granted analytics consent.
   useEffect(() => {
     const consent = getConsent()
     if (!consent?.analytics) return
 
-    window.gtag?.('event', 'page_view', {
-      page_path: pathname,
-      page_location: window.location.href,
-    })
-
-    window.posthog?.capture('$pageview', { $current_url: window.location.href })
+    configureGA4()
+    trackPageView(pathname)
   }, [pathname])
 
-  return (
-    <>
-      {/* GA4 consent mode — defaults to denied until user accepts */}
-      {GA_ID && (
-        <Script
-          id="gtag-init"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('consent', 'default', {
-                analytics_storage: 'denied',
-                ad_storage: 'denied'
-              });
-            `,
-          }}
-        />
-      )}
-      {GA_ID && (
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
-          id="gtag-script"
-        />
-      )}
-      {children}
-    </>
-  )
+  return <>{children}</>
 }
